@@ -22,7 +22,7 @@ import ScreenshotDemo from '../.vitepress/theme/ScreenshotDemo.vue'
 
 # Free website screenshot API: no key, one URL
 
-Put a page address, a width and a height into one URL and get a PNG screenshot back. There is no sign-up and no API key. It is the endpoint behind the [Shotsnap](/) npm package, and any language that can send a GET request can use it.
+Send a URL with a page address, a width and a height, and get a PNG screenshot back. This is a screenshot API for developers who need a PNG without an API key or a sign-up. It is the endpoint behind the [Shotsnap](/) npm package, and any language that can send a GET request can use it.
 
 ```text
 https://shotsnap.vercel.app/api/screenshot?page=https%3A%2F%2Fexample.com&width=1280&height=720
