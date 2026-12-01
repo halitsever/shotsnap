@@ -41,7 +41,7 @@
   "dependencies": {
     "@types/node": "^26.6.6",
     "node-fetch": "^2.6.9",
-    "prettier": "^3.9.10"
+    "prettier": "^3.10.1"
   },
   "devDependencies": {
     "@babel/preset-typescript": "^7.21.0",
