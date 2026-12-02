@@ -32,7 +32,7 @@
     "typescript",
     "shotsnap"
   ],
-  "author": "Halit Sever <halitsever@protonmail.com>",
+  "author": "Halit Sever <halitsever@protonmail.com> (https://www.halit.org)",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/halitsever/shotsnap/issues"
