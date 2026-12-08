@@ -20,9 +20,9 @@ How the s.wordpress.com/mshots/v1 screenshot URL works: the w, h, vpw and vph pa
 
 Turn HTML into a PNG: DOM-to-canvas libraries in the browser, headless Chrome with Puppeteer or Playwright in Node.js, or a hosted URL screenshot.
 
-## [What is headless Chrome, and do you need it for screenshots?](/blog/what-is-headless-chrome)
+## [What is headless Chrome, and how do you take a screenshot with it?](/blog/what-is-headless-chrome)
 
-Headless Chrome is Chrome without a window. How to run it, the --screenshot and --print-to-pdf flags, old vs new headless, and when you can skip it.
+Take a screenshot with headless Chrome from the command line: --screenshot, --window-size, --virtual-time-budget and --hide-scrollbars, tested on Chrome 157.
 
 ## [Selenium with headless Chrome: screenshots that work](/blog/selenium-headless-chrome-screenshot)
 
@@ -34,7 +34,7 @@ Screenshot code for Playwright and Puppeteer side by side: viewport, full page, 
 
 ## [chrome-headless-shell: what it is and when to use it](/blog/chrome-headless-shell)
 
-chrome-headless-shell is Chrome's old headless mode as a separate binary. Why it was split out, how to install it, and how Puppeteer and Playwright use it.
+chrome-headless-shell is Chrome's old headless mode as its own binary. The .exe and folder names you see, install, the sandbox error, Puppeteer and Playwright.
 
 ## [Website screenshots on AWS Lambda without bundling Chrome](/blog/screenshots-aws-lambda)
 

@@ -69,7 +69,7 @@ Playwright can take a screenshot without a script:
 npx playwright screenshot --viewport-size=1280,720 --full-page https://en.wikipedia.org/wiki/Screenshot full.png
 ```
 
-Other useful flags include `--wait-for-selector`, `--wait-for-timeout`, `--device "iPhone 11"`, `--color-scheme dark` and `--channel chrome` to use an installed Chrome. Puppeteer has no equivalent; the closest is Chrome's own `--headless --screenshot` flag, covered in [what is headless Chrome](/blog/what-is-headless-chrome).
+Other useful flags include `--wait-for-selector`, `--wait-for-timeout`, `--device "iPhone 11"`, `--color-scheme dark` and `--channel chrome` to use an installed Chrome. Puppeteer has no equivalent; the closest is Chrome's own `--headless --screenshot` flag, covered in [headless Chrome command-line screenshots](/blog/what-is-headless-chrome).
 
 ## Installing the browser
 

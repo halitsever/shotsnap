@@ -103,7 +103,7 @@ The flag sets the browser window, and part of it is the browser's own interface.
 
 ## Related posts
 
-- [What is headless Chrome, and do you need it for screenshots?](/blog/what-is-headless-chrome)
+- [What is headless Chrome, and how do you take a screenshot with it?](/blog/what-is-headless-chrome)
 - [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
 - [chrome-headless-shell: what it is and when to use it](/blog/chrome-headless-shell)
 - [All posts](/blog/)
