@@ -1,18 +1,19 @@
 ---
-title: "chrome-headless-shell: What It Is and When to Use It"
+title: "What Is chrome-headless-shell? Chrome's Old Headless Mode Explained"
 titleTemplate: false
-description: "chrome-headless-shell is Chrome's old headless mode as a separate binary. Why it was split out, how to install it, and how Puppeteer and Playwright use it."
+description: "chrome-headless-shell is Chrome's old headless mode as its own binary. The .exe and folder names you see, install, the sandbox error, Puppeteer and Playwright."
 headline: "chrome-headless-shell explained: the lighter headless Chrome"
 date: "2026-11-28"
+updated: "2026-12-08"
 keyword: "chrome headless shell"
-faq: [{"q": "What is chrome-headless-shell?", "a": "It is Chrome's old headless mode, published as a standalone binary through Chrome for Testing since Chrome 120. Since Chrome 132 it is the only way to get the old mode."}, {"q": "How do I use chrome-headless-shell with Puppeteer?", "a": "Launch with headless: 'shell'. Puppeteer's default, headless: true, uses the new headless Chrome."}]
+faq: [{"q": "What is chrome-headless-shell?", "a": "It is Chrome's old headless mode, published as a standalone binary through Chrome for Testing since Chrome 120. Since Chrome 132 it is the only way to get the old mode."}, {"q": "What is chrome-headless-shell.exe?", "a": "The Windows build of the same binary. Puppeteer, Playwright or a tool built on them downloads it and starts it to load pages in the background. It stops when the script closes the browser."}, {"q": "How do I use chrome-headless-shell with Puppeteer?", "a": "Launch with headless: 'shell'. Puppeteer's default, headless: true, uses the new headless Chrome."}, {"q": "Why does chrome-headless-shell fail with No usable sandbox?", "a": "Recent Ubuntu releases block unprivileged user namespaces through AppArmor unless a profile allows them. Ubuntu ships one for installed Chrome; a downloaded chrome-headless-shell has none."}]
 ---
 
 # chrome-headless-shell explained: the lighter headless Chrome
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
 
-<p class="lead">chrome-headless-shell is the old headless Chrome, shipped as its own binary. It is not the Chrome browser you know but a lighter program built on Chromium's content module, and Google recommends it for jobs like automated screenshots and scraping.</p>
+<p class="lead">chrome-headless-shell is the old headless Chrome, shipped as its own binary. It is not the Chrome browser you know but a lighter program built on Chromium's content module, and Google recommends it for jobs like automated screenshots and scraping. If you found <code>chrome-headless-shell.exe</code> or a <code>chromium_headless_shell</code> folder on your machine, a Puppeteer or Playwright install put it there.</p>
 
 ## Why it exists
 
@@ -31,6 +32,28 @@ To keep both available, Google split the old one out. Per [Chrome's chrome-headl
 
 Those recommendations come from Google's announcement. The shell is further from the Chrome your visitors use, but it needs less to run.
 
+## The names you see: .exe, chromium_headless_shell, headless_shell
+
+The same program turns up under several names:
+
+- **`chrome-headless-shell`**, and **`chrome-headless-shell.exe`** on Windows, is the binary Google publishes through Chrome for Testing. Puppeteer downloads it into its cache folder (`~/.cache/puppeteer` by default) the first time you install it.
+- **`chromium_headless_shell-<revision>`** is the folder Playwright downloads it into, inside `ms-playwright` (`~/.cache/ms-playwright` on Linux, `~/Library/Caches/ms-playwright` on macOS, `%USERPROFILE%\AppData\Local\ms-playwright` on Windows). On our machine, `chromium_headless_shell-1248` held `chrome-headless-shell-linux64/chrome-headless-shell`, which reported itself as Google Chrome for Testing 156.
+- **`headless_shell`** is the name of the Chromium build target, and the binary name in older builds and in Docker images such as `chromedp/headless-shell`. The license file in Playwright's folder is still called `LICENSE.headless_shell`.
+
+A `chrome-headless-shell.exe` process in Task Manager belongs to a test runner, scraper or screenshot tool built on Puppeteer or Playwright. It should exit when the script calls `browser.close()`; ones that stay usually come from scripts that crashed before that line. If you never installed such a tool, check where the file lives before you trust it.
+
+## How much smaller it is
+
+Measured on Linux, on disk:
+
+| Build | Size |
+| --- | --- |
+| Playwright `chromium_headless_shell-1248` | 273 MB |
+| Playwright full `chromium-1248` | 403 MB |
+| Google Chrome 157, installed from the .deb | 452 MB |
+
+The bigger saving is in system packages: the shell skips X11, Wayland and D-Bus, so container images need fewer libraries.
+
 ## Installing it
 
 With the Puppeteer browsers tool:
@@ -44,6 +67,18 @@ Chrome for Testing also publishes JSON endpoints with download URLs per version 
 ```bash
 ./chrome-headless-shell --screenshot=shot.png --window-size=1280,720 https://example.com
 ```
+
+Without `--window-size` the shell gave an 800x600 image, where Chrome 157 gave 780x493. [Headless Chrome command-line screenshots](/blog/what-is-headless-chrome) lists the other flags; `--virtual-time-budget` and `--hide-scrollbars` work the same in the shell.
+
+## "No usable sandbox!" on Ubuntu
+
+On our Ubuntu 26.04 based machine the downloaded shell stopped at once:
+
+```text
+FATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:130] No usable sandbox!
+```
+
+Recent Ubuntu releases block unprivileged user namespaces through AppArmor unless a profile allows them (`kernel.apparmor_restrict_unprivileged_userns = 1`). Installed Chrome worked on the same machine because Ubuntu's apparmor package ships a profile, `/etc/apparmor.d/chrome`, that allows `userns` for `/opt/google/chrome/chrome`. A shell downloaded into a cache folder has no such profile. The error links to [Chromium's AppArmor notes](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md), and the clean fix is a profile like Chrome's that names the shell's path. `--no-sandbox` also makes it run, but it turns off a security layer, so keep it to containers that only load pages you trust.
 
 ## Puppeteer and Playwright
 
@@ -73,13 +108,21 @@ await puppeteer.launch({ headless: false })    // a visible window
 
 It is Chrome's old headless mode, published as a standalone binary through Chrome for Testing since Chrome 120. Since Chrome 132 it is the only way to get the old mode.
 
+### What is chrome-headless-shell.exe?
+
+The Windows build of the same binary. Puppeteer, Playwright or a tool built on them downloads it and starts it to load pages in the background. It stops when the script closes the browser.
+
 ### How do I use chrome-headless-shell with Puppeteer?
 
-Launch with headless: 'shell'. Puppeteer's default, headless: true, uses the new headless Chrome.
+Launch with `headless: 'shell'`. Puppeteer's default, `headless: true`, uses the new headless Chrome.
+
+### Why does chrome-headless-shell fail with No usable sandbox?
+
+Recent Ubuntu releases block unprivileged user namespaces through AppArmor unless a profile allows them. Ubuntu ships one for installed Chrome; a downloaded chrome-headless-shell has none.
 
 ## Related posts
 
-- [What is headless Chrome, and do you need it for screenshots?](/blog/what-is-headless-chrome)
+- [What is headless Chrome, and how do you take a screenshot with it?](/blog/what-is-headless-chrome)
 - [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
 - [Website screenshots on AWS Lambda without bundling Chrome](/blog/screenshots-aws-lambda)
 - [All posts](/blog/)

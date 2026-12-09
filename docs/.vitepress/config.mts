@@ -31,7 +31,7 @@ function pageJsonLd(fm: Record<string, any>, url: string, title: string, pageDes
         url,
         mainEntityOfPage: url,
         datePublished: fm.date,
-        dateModified: fm.date,
+        dateModified: fm.updated ?? fm.date,
         inLanguage: 'en',
         image: `${siteUrl}og.png`,
         keywords: fm.keyword,
@@ -98,6 +98,7 @@ export default defineConfig({
       ['meta', { property: 'og:description', content: pageDescription }],
     )
     if (fm.date) fm.head.push(['meta', { property: 'article:published_time', content: fm.date }])
+    if (fm.updated) fm.head.push(['meta', { property: 'article:modified_time', content: fm.updated }])
     if (fm.date || fm.faq) fm.head.push(['script', { type: 'application/ld+json' }, JSON.stringify(pageJsonLd(fm, url, pageTitle, pageDescription))])
   },
   markdown: {
@@ -131,7 +132,7 @@ export default defineConfig({
           { text: 'thum.io alternative', link: '/blog/thum-io-alternative' },
           { text: 'WordPress mShots API', link: '/blog/wordpress-mshots-api' },
           { text: 'HTML to image in Node.js', link: '/blog/html-to-image-nodejs' },
-          { text: 'What is headless Chrome', link: '/blog/what-is-headless-chrome' },
+          { text: 'Headless Chrome CLI screenshots', link: '/blog/what-is-headless-chrome' },
           { text: 'Selenium headless screenshots', link: '/blog/selenium-headless-chrome-screenshot' },
           { text: 'Playwright vs Puppeteer', link: '/blog/playwright-vs-puppeteer-screenshots' },
           { text: 'chrome-headless-shell', link: '/blog/chrome-headless-shell' },

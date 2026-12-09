@@ -89,5 +89,5 @@ The first request for a URL queues a capture and redirects to a default image. R
 
 - [thum.io screenshot API: URL format and free alternatives](/blog/thum-io-alternative)
 - [HTML to image in Node.js: three approaches](/blog/html-to-image-nodejs)
-- [What is headless Chrome, and do you need it for screenshots?](/blog/what-is-headless-chrome)
+- [What is headless Chrome, and how do you take a screenshot with it?](/blog/what-is-headless-chrome)
 - [All posts](/blog/)
