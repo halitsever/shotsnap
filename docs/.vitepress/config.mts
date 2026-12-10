@@ -17,6 +17,12 @@ const jsonLd = {
   author: { '@type': 'Person', name: 'Halit Sever', url: 'https://github.com/halitsever' }
 }
 
+/** Blog posts carry their own cover from docs/public/blog/covers, every other page the site card. */
+function coverOf(url: string) {
+  const slug = url.match(/\/blog\/([^/]+?)(?:\.html)?$/)?.[1]
+  return slug ? `${siteUrl}blog/covers/${slug}.jpg` : `${siteUrl}og.png`
+}
+
 const person = { '@type': 'Person', name: 'Halit Sever', url: 'https://halit.org' }
 
 /** BlogPosting and breadcrumbs for posts, FAQPage wherever the page shows an FAQ. */
@@ -33,7 +39,7 @@ function pageJsonLd(fm: Record<string, any>, url: string, title: string, pageDes
         datePublished: fm.date,
         dateModified: fm.updated ?? fm.date,
         inLanguage: 'en',
-        image: `${siteUrl}og.png`,
+        image: coverOf(url),
         keywords: fm.keyword,
         author: person,
         publisher: person,
@@ -73,9 +79,6 @@ export default defineConfig({
     ['script', { defer: '', src: 'https://static.cloudflareinsights.com/beacon.min.js', 'data-cf-beacon': '{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}' }],
     ['link', { rel: 'icon', href: '/shotsnap/favicon.svg' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:image', content: `${siteUrl}og.png` }],
-    ['meta', { property: 'og:image:width', content: '1280' }],
-    ['meta', { property: 'og:image:height', content: '640' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd)]
   ],
@@ -96,6 +99,9 @@ export default defineConfig({
       ['meta', { property: 'og:url', content: url }],
       ['meta', { property: 'og:title', content: fullTitle }],
       ['meta', { property: 'og:description', content: pageDescription }],
+      ['meta', { property: 'og:image', content: coverOf(url) }],
+      ['meta', { property: 'og:image:width', content: '1280' }],
+      ['meta', { property: 'og:image:height', content: coverOf(url).endsWith('.jpg') ? '720' : '640' }],
     )
     if (fm.date) fm.head.push(['meta', { property: 'article:published_time', content: fm.date }])
     if (fm.updated) fm.head.push(['meta', { property: 'article:modified_time', content: fm.updated }])
