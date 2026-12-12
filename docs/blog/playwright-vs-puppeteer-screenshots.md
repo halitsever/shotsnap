@@ -12,7 +12,7 @@ faq: [{"q": "Is Playwright or Puppeteer better for screenshots?", "a": "Their sc
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
 
-<p class="lead">For screenshots, Playwright and Puppeteer are close: the same page.screenshot call with almost the same options. They differ in which browsers they drive, how they install them, and in Playwright's command-line screenshot tool. Every snippet here was run on 28 November 2026 with Playwright 1.65.1, puppeteer-core 25.19.0 and Chrome 157.</p>
+<p class="lead">For screenshots, Playwright and Puppeteer are close: the same page.screenshot call with almost the same options. They differ in which browsers they drive, how they install them, and in Playwright's command-line screenshot tool. The original capture examples were run on 28 November 2026 with Playwright 1.65.1, puppeteer-core 25.19.0 and Chrome 157.</p>
 
 ## The same capture in both
 
@@ -77,6 +77,52 @@ Other useful flags include `--wait-for-selector`, `--wait-for-timeout`, `--devic
 - `npm i playwright` (or `@playwright/test`) then `npx playwright install chromium`. Playwright's docs say it uses a separate chromium headless shell for headless runs by default, and `npx playwright install --only-shell` skips the full Chromium download on CI.
 
 Both add a browser of a few hundred megabytes to your machine or image. [chrome-headless-shell](/blog/chrome-headless-shell) explains the lighter headless build both can use.
+
+## Capture an already open Chrome tab
+
+If your screenshot needs an unsaved change or another part of a tab's current state, capture the open tab directly. Start with a browser-level Chrome DevTools Protocol (CDP) WebSocket and the URL of the tab you intend to capture. The [Cloudbrowser virtual browser guide](https://cloudbrowser.tv/virtual-browser#virtual-browser-automation) shows where to create a CDP link for a managed Chrome. Pass the endpoint in `BROWSER_CDP_URL` and keep it out of output and source control. Pass the existing tab's exact URL in `REPORT_URL`.
+
+**Playwright:**
+
+```js
+import { chromium } from 'playwright'
+
+const browser = await chromium.connectOverCDP(process.env.BROWSER_CDP_URL).catch(() => {
+  throw new Error('Could not attach to Chrome using BROWSER_CDP_URL')
+})
+try {
+  const pages = browser.contexts().flatMap(context => context.pages())
+  const page = pages.find(tab => tab.url() === process.env.REPORT_URL)
+  if (!page) throw new Error('Open the report tab before capturing it')
+  await page.locator('#report').screenshot({ path: 'report.png' })
+} finally {
+  await browser.close()
+}
+```
+
+**Puppeteer:**
+
+```js
+import puppeteer from 'puppeteer-core'
+
+const browser = await puppeteer.connect({
+  browserWSEndpoint: process.env.BROWSER_CDP_URL,
+  defaultViewport: null,
+}).catch(() => {
+  throw new Error('Could not attach to Chrome using BROWSER_CDP_URL')
+})
+try {
+  const pages = await browser.pages()
+  const page = pages.find(tab => tab.url() === process.env.REPORT_URL)
+  if (!page) throw new Error('Open the report tab before capturing it')
+  const report = await page.waitForSelector('#report', { visible: true })
+  await report.screenshot({ path: 'report.png' })
+} finally {
+  await browser.disconnect()
+}
+```
+
+Open only one tab with that exact URL when running the example. `defaultViewport: null` keeps the existing viewport on the Puppeteer connection. Both examples detach the screenshot client after capture and leave the browser and tab open. A fresh tab at the same URL starts with its own tab state.
 
 ## Which to choose
 
