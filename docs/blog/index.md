@@ -34,7 +34,7 @@ Screenshot code for Playwright and Puppeteer side by side: viewport, full page, 
 
 ## [chrome-headless-shell: what it is and when to use it](/blog/chrome-headless-shell)
 
-chrome-headless-shell is Chrome's old headless mode as its own binary. The .exe and folder names you see, install, the sandbox error, Puppeteer and Playwright.
+chrome-headless-shell is Chrome's old headless mode as its own binary: what the .exe is, where to download it, the sandbox error, Puppeteer and Playwright.
 
 ## [Website screenshots on AWS Lambda without bundling Chrome](/blog/screenshots-aws-lambda)
 
