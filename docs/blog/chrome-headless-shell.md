@@ -2,7 +2,7 @@
 title: "What Is chrome-headless-shell? Chrome's Old Headless Mode Explained"
 titleTemplate: false
 description: "chrome-headless-shell is Chrome's old headless mode as its own binary: what the .exe is, where to download it, the sandbox error, Puppeteer and Playwright."
-headline: "chrome-headless-shell explained: the lighter headless Chrome"
+headline: "chrome-headless-shell: what it is and how to download it"
 date: "2026-11-28"
 updated: "2026-12-22"
 keyword: "chrome headless shell"
