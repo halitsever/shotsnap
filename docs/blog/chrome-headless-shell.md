@@ -9,7 +9,7 @@ keyword: "chrome headless shell"
 faq: [{"q": "What is chrome-headless-shell?", "a": "It is Chrome's old headless mode, published as a standalone binary through Chrome for Testing since Chrome 120. Since Chrome 132 it is the only way to get the old mode."}, {"q": "What is chrome-headless-shell.exe?", "a": "The Windows build of the same binary. Puppeteer, Playwright or a tool built on them downloads it and starts it to load pages in the background. It stops when the script closes the browser."}, {"q": "Where do I download chrome-headless-shell?", "a": "From Chrome for Testing. npx @puppeteer/browsers install chrome-headless-shell@stable downloads and unpacks it for your platform; the zips for Linux, macOS and Windows are also listed in Chrome for Testing's JSON endpoints. There is no npm or apt package of that name."}, {"q": "How do I use chrome-headless-shell with Puppeteer?", "a": "Launch with headless: 'shell'. Puppeteer's default, headless: true, uses the new headless Chrome."}, {"q": "Why does chrome-headless-shell fail with No usable sandbox?", "a": "Recent Ubuntu releases block unprivileged user namespaces through AppArmor unless a profile allows them. Ubuntu ships one for installed Chrome; a downloaded chrome-headless-shell has none."}]
 ---
 
-# chrome-headless-shell explained: the lighter headless Chrome
+# chrome-headless-shell: what it is and how to download it
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
 
