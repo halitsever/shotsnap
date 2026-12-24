@@ -1,12 +1,12 @@
 ---
 title: "What Is chrome-headless-shell? Chrome's Old Headless Mode Explained"
 titleTemplate: false
-description: "chrome-headless-shell is Chrome's old headless mode as its own binary. The .exe and folder names you see, install, the sandbox error, Puppeteer and Playwright."
+description: "chrome-headless-shell is Chrome's old headless mode as its own binary: what the .exe is, where to download it, the sandbox error, Puppeteer and Playwright."
 headline: "chrome-headless-shell explained: the lighter headless Chrome"
 date: "2026-11-28"
-updated: "2026-12-08"
+updated: "2026-12-22"
 keyword: "chrome headless shell"
-faq: [{"q": "What is chrome-headless-shell?", "a": "It is Chrome's old headless mode, published as a standalone binary through Chrome for Testing since Chrome 120. Since Chrome 132 it is the only way to get the old mode."}, {"q": "What is chrome-headless-shell.exe?", "a": "The Windows build of the same binary. Puppeteer, Playwright or a tool built on them downloads it and starts it to load pages in the background. It stops when the script closes the browser."}, {"q": "How do I use chrome-headless-shell with Puppeteer?", "a": "Launch with headless: 'shell'. Puppeteer's default, headless: true, uses the new headless Chrome."}, {"q": "Why does chrome-headless-shell fail with No usable sandbox?", "a": "Recent Ubuntu releases block unprivileged user namespaces through AppArmor unless a profile allows them. Ubuntu ships one for installed Chrome; a downloaded chrome-headless-shell has none."}]
+faq: [{"q": "What is chrome-headless-shell?", "a": "It is Chrome's old headless mode, published as a standalone binary through Chrome for Testing since Chrome 120. Since Chrome 132 it is the only way to get the old mode."}, {"q": "What is chrome-headless-shell.exe?", "a": "The Windows build of the same binary. Puppeteer, Playwright or a tool built on them downloads it and starts it to load pages in the background. It stops when the script closes the browser."}, {"q": "Where do I download chrome-headless-shell?", "a": "From Chrome for Testing. npx @puppeteer/browsers install chrome-headless-shell@stable downloads and unpacks it for your platform; the zips for Linux, macOS and Windows are also listed in Chrome for Testing's JSON endpoints. There is no npm or apt package of that name."}, {"q": "How do I use chrome-headless-shell with Puppeteer?", "a": "Launch with headless: 'shell'. Puppeteer's default, headless: true, uses the new headless Chrome."}, {"q": "Why does chrome-headless-shell fail with No usable sandbox?", "a": "Recent Ubuntu releases block unprivileged user namespaces through AppArmor unless a profile allows them. Ubuntu ships one for installed Chrome; a downloaded chrome-headless-shell has none."}]
 ---
 
 # chrome-headless-shell explained: the lighter headless Chrome
@@ -54,15 +54,39 @@ Measured on Linux, on disk:
 
 The bigger saving is in system packages: the shell skips X11, Wayland and D-Bus, so container images need fewer libraries.
 
-## Installing it
+## Download chrome-headless-shell for Linux, Windows or Mac
 
-With the Puppeteer browsers tool:
+There is no `chrome-headless-shell` package on npm or in apt; npm answers 404 for that name. Google publishes the binary through Chrome for Testing, as one zip per platform. The Puppeteer browsers tool picks the right zip, unpacks it and prints the path to the binary:
 
 ```bash
 npx @puppeteer/browsers install chrome-headless-shell@stable
+npx @puppeteer/browsers install chrome-headless-shell@stable --platform win64
 ```
 
-Chrome for Testing also publishes JSON endpoints with download URLs per version and platform, for scripted installs. The binary takes the same screenshot flags as Chrome:
+`--platform` takes `linux`, `linux_arm`, `mac`, `mac_arm`, `win32` or `win64`, so a Linux CI machine can fetch the Windows build too. Files go into the current folder unless you pass `--path`. `@stable` can be `@beta` or a major version such as `@159`.
+
+To fetch the zip without Node, read the current version from Chrome for Testing's [last-known-good-versions-with-downloads.json](https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json). Every download URL follows one pattern:
+
+```text
+https://storage.googleapis.com/chrome-for-testing-public/<version>/<platform>/chrome-headless-shell-<platform>.zip
+```
+
+On 22 December 2026 the Stable version there was 159.0.8154.112, with these zips:
+
+| Platform | File | Download size |
+| --- | --- | --- |
+| Linux x64 | `chrome-headless-shell-linux64.zip` | 132 MB |
+| Linux ARM64 | `chrome-headless-shell-linux-arm64.zip` | 130 MB |
+| macOS Apple silicon | `chrome-headless-shell-mac-arm64.zip` | 106 MB |
+| macOS Intel | `chrome-headless-shell-mac-x64.zip` | 112 MB |
+| Windows 64-bit | `chrome-headless-shell-win64.zip` | 130 MB |
+| Windows 32-bit | `chrome-headless-shell-win32.zip` | 120 MB |
+
+Playwright users don't need any of this: `npx playwright install --only-shell` downloads the shell build that matches their Playwright version (see below).
+
+## Running it
+
+The binary takes the same screenshot flags as Chrome:
 
 ```bash
 ./chrome-headless-shell --screenshot=shot.png --window-size=1280,720 https://example.com
@@ -111,6 +135,10 @@ It is Chrome's old headless mode, published as a standalone binary through Chrom
 ### What is chrome-headless-shell.exe?
 
 The Windows build of the same binary. Puppeteer, Playwright or a tool built on them downloads it and starts it to load pages in the background. It stops when the script closes the browser.
+
+### Where do I download chrome-headless-shell?
+
+From Chrome for Testing. `npx @puppeteer/browsers install chrome-headless-shell@stable` downloads and unpacks it for your platform; the zips for Linux, macOS and Windows are also listed in Chrome for Testing's JSON endpoints. There is no npm or apt package of that name.
 
 ### How do I use chrome-headless-shell with Puppeteer?
 
