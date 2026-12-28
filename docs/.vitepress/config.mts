@@ -143,6 +143,7 @@ export default defineConfig({
           { text: 'Puppeteer waitUntil', link: '/blog/puppeteer-waituntil' },
           { text: 'OG image generator', link: '/blog/og-image-generator' },
           { text: 'OG image size checker', link: '/blog/open-graph-image-size' },
+          { text: 'Open Graph tags', link: '/blog/open-graph-tags' },
         ]
       }
     ],

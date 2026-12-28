@@ -30,6 +30,7 @@ Install with `npm i --save shotsnap`. `takeScreenshot({ pageUrl, saveFile, fileN
 - [Choosing a Puppeteer waitUntil value before a screenshot](https://projects.halit.org/shotsnap/blog/puppeteer-waituntil.html): What Puppeteer's waitUntil values load, domcontentloaded, networkidle0 and networkidle2 wait for, measured on a test page, and how to wait for the content.
 - [Generating Open Graph images from HTML with a headless browser](https://projects.halit.org/shotsnap/blog/og-image-generator.html): Build your own OG image generator: an HTML template rendered at 1200x630 with Puppeteer, the og:image meta tags to add, and when a URL screenshot is enough.
 - [OG image size: check your file against the platform limits](https://projects.halit.org/shotsnap/blog/open-graph-image-size.html): The right OG image size is 1200x630 pixels. Drop in your image to check it against the Facebook, LinkedIn, WhatsApp and X limits, or resize it.
+- [Open Graph tags: what they do, and a box that writes them](https://projects.halit.org/shotsnap/blog/open-graph-tags.html): The Open Graph protocol in plain words: the four required tags, examples for a page and an article, and a box that writes your tags or checks a page's source.
 
 ## Optional
 

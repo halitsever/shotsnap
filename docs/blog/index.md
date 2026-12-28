@@ -60,6 +60,10 @@ What Puppeteer's waitUntil values load, domcontentloaded, networkidle0 and netwo
 
 Build your own OG image generator: an HTML template rendered at 1200x630 with Puppeteer, the og:image meta tags to add, and when a URL screenshot is enough.
 
+## [Open Graph tags: what they do, and a box that writes them](/blog/open-graph-tags)
+
+The Open Graph protocol in plain words: the four required tags, examples for a page and an article, and a box that writes your tags or checks a page's source.
+
 ## [OG image size: check your file against the platform limits](/blog/open-graph-image-size)
 
 The right OG image size is 1200x630 pixels. Drop in your image to check it against the Facebook, LinkedIn, WhatsApp and X limits, or resize it.

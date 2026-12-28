@@ -87,6 +87,7 @@ Facebook allows 8 MB, LinkedIn 5 MB, and WhatsApp asks for less than 600 KB. Sta
 
 ## Related posts
 
+- [Open Graph tags: what they do, and a box that writes them](/blog/open-graph-tags)
 - [Generating Open Graph images from HTML with a headless browser](/blog/og-image-generator)
 - [PNG or WebP for website screenshots?](/blog/webp-vs-png)
 - [Free website screenshot API: no key, one URL](/free-screenshot-api/)
