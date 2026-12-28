@@ -1,32 +1,49 @@
 ---
-title: "429 Too Many Requests: What It Means and How to Fix It"
+title: "Error 429 Too Many Requests: When Can You Try Again?"
 titleTemplate: false
-description: "What HTTP 429 Too Many Requests means, why a server sends it, how to retry without making it worse, and how to handle it when calling a screenshot API."
-headline: "HTTP 429 Too Many Requests, from both sides of the limit"
+description: "Error 429 means you sent too many requests in a short time. Paste the answer of the server to see when you can try again, and fix it as visitor or developer."
+headline: "Error 429: too many requests, and when to try again"
 date: "2026-11-28"
+updated: "2026-12-28"
 keyword: "429 too many requests"
-faq: [{"q": "What does 429 Too Many Requests mean?", "a": "The server is rate limiting you: you sent more requests than it allows in a period of time. RFC 6585 defines the status. Waiting and sending fewer requests fixes it."}, {"q": "How long does a 429 error last?", "a": "Until the server's window resets. If the response has a Retry-After header, it tells you how long to wait. Without one, back off and try again later."}, {"q": "Is a 429 error my fault or the server's?", "a": "It is a limit the server applies on purpose, usually per IP address, account or API key. Other users behind the same IP address can use up a shared limit too."}]
+faq: [{"q": "How do I fix error 429?", "a": "Stop reloading, wait a few minutes and try once. Turn off your VPN or use another network, because the limit often counts by IP address. Developers read the Retry-After header and wait that long."}, {"q": "Does error 429 mean I am banned?", "a": "No. It is a limit for a period of time. A ban usually shows up as error 403."}, {"q": "What does 429 Too Many Requests mean?", "a": "The server is rate limiting you: you sent more requests than it allows in a period of time. RFC 6585 defines the status. Waiting and sending fewer requests fixes it."}, {"q": "How long does a 429 error last?", "a": "Until the server's window resets. If the response has a Retry-After header, it tells you how long to wait. Without one, back off and try again later."}, {"q": "Is a 429 error my fault or the server's?", "a": "It is a limit the server applies on purpose, usually per IP address, account or API key. Other users behind the same IP address can use up a shared limit too."}]
 ---
 
-# HTTP 429 Too Many Requests, from both sides of the limit
+# Error 429: too many requests, and when to try again
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-28">28 December 2026</time></p>
 
-<p class="lead">429 Too Many Requests means you hit a rate limit. The request was fine; there were just too many of them, too fast. RFC 6585 added the status code in 2012, and every large API uses it. Here is what it means, how to back off properly, and what it looks like on Shotsnap's free endpoint, where we triggered it on purpose.</p>
+<p class="lead">Error 429 means that you, or someone on your network, sent too many requests in a short time. The site works and you are not banned. Wait a little and try again. How long? If you have the answer of the server, paste it here:</p>
 
-## What the status says
+<RetryClock />
 
-[RFC 6585](https://www.rfc-editor.org/rfc/rfc6585#section-4) defines 429 as: the user has sent too many requests in a given amount of time. The response may say why, and it may include a `Retry-After` header saying how long to wait. The RFC leaves open how the server counts: per IP address, per account, per API key or per endpoint are all common.
+The text stays in your browser.
 
-[MDN's 429 page](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429) adds the practical part: the server is asking the client to slow down, and a client should respect `Retry-After` when it is there.
+## Error 429 on a website, in an app or a game
 
-429 is not:
+1. **Stop reloading.** Many limits count every try, so each reload can make it longer.
+2. **Wait a few minutes**, then try once.
+3. **Close other tabs** of the same site, and extensions that reload or check it.
+4. **Turn off your VPN**, or switch from Wi-Fi to mobile data. Limits often count by IP address, and you share that address with others.
+5. **Still there after an hour?** Look at the status page of the service. The limit may sit on your account, or the service itself has a problem.
 
-- **403 Forbidden**: you are not allowed at all, retrying will not help.
-- **503 Service Unavailable**: the server itself is overloaded or down, for everyone.
-- **A network error**: you got a full HTTP response, just not the one you wanted.
+Clearing cookies rarely helps when the limit counts by IP address.
 
-## What it looks like in practice
+## Where the waiting time is written
+
+| Header | What it holds |
+| --- | --- |
+| `Retry-After` | Seconds, or a date |
+| `x-ratelimit-reset` | GitHub: a Unix time |
+| `x-ratelimit-reset-requests` | OpenAI: a time such as `6m0s` |
+| `anthropic-ratelimit-requests-reset` | Claude API: a date |
+| `RateLimit` | New standard, still a draft |
+
+Take `Retry-After` first when it is there. The OpenAI and Claude reset headers say when the *whole* limit is back, and OpenAI tells you [not to plan a retry with them](https://developers.openai.com/api/docs/guides/rate-limits). GitHub sends [403 or 429](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) for the same limit.
+
+**Some 429 errors don't go away by waiting.** OpenAI also uses the code for billing errors, and the [Claude API](https://platform.claude.com/docs/en/api/rate-limits) for a reached spend limit. Read the message in the body. If it talks about quota, credits or spending, look at your account.
+
+## A real 429 answer
 
 Shotsnap's [free screenshot API](/free-screenshot-api/) allows 7 requests per 10 minutes per IP address. We sent requests one after another on 28 November 2026; numbers 1 to 7 returned PNG images and number 8 returned this:
 
@@ -41,7 +58,7 @@ content-length: 75
 
 with the body `Too Many Requests`. Two details matter for client code. The body is text, not an image. And there is no `Retry-After` header, so the client has to know the window, 10 minutes here, from the documentation.
 
-## Fixing it as a client
+## Fix it in your code
 
 **Check the status before using the body.** A 429 body is an error message. Writing it to `screenshot.png` gives you a broken file. With curl, `-f` makes it fail instead:
 
@@ -95,7 +112,7 @@ try {
 
 Version 0.2.2 did not check it. We called `takeScreenshot` with `saveFile: true` while rate limited: it returned a 75-byte Buffer holding the text `Too Many Requests` and wrote that to the PNG file. On that version, check that the result starts with the PNG signature, the bytes `89 50 4E 47 0D 0A 1A 0A`.
 
-## Fixing it as a server owner
+## When your own server sends it
 
 If your own API returns 429s that users report:
 
@@ -109,6 +126,14 @@ If your own API returns 429s that users report:
 A free shared endpoint is meant for a handful of screenshots. If you need hundreds an hour, run the browser yourself: [Puppeteer or a hosted API](/puppeteer-screenshot.html) compares the two, and [screenshots on AWS Lambda](/blog/screenshots-aws-lambda) covers serverless.
 
 ## FAQ
+
+### How do I fix error 429?
+
+Stop reloading, wait a few minutes and try once. Turn off your VPN or use another network, because the limit often counts by IP address. Developers read the Retry-After header and wait that long.
+
+### Does error 429 mean I am banned?
+
+No. It is a limit for a period of time. A ban usually shows up as error 403.
 
 ### What does 429 Too Many Requests mean?
 
@@ -128,3 +153,7 @@ It is a limit the server applies on purpose, usually per IP address, account or 
 - [Free website screenshot API: no key, one URL](/free-screenshot-api/)
 - [Website screenshots on AWS Lambda without bundling Chrome](/blog/screenshots-aws-lambda)
 - [All posts](/blog/)
+
+<script setup>
+import RetryClock from '../.vitepress/theme/RetryClock.vue'
+</script>
