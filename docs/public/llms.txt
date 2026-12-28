@@ -29,7 +29,7 @@ Install with `npm i --save shotsnap`. `takeScreenshot({ pageUrl, saveFile, fileN
 - [PNG or WebP for website screenshots? We measured both](https://projects.halit.org/shotsnap/blog/webp-vs-png.html): PNG vs WebP vs JPEG for website screenshots, measured with Puppeteer on three pages: file sizes, transparency, lossless WebP and which format to pick.
 - [Choosing a Puppeteer waitUntil value before a screenshot](https://projects.halit.org/shotsnap/blog/puppeteer-waituntil.html): What Puppeteer's waitUntil values load, domcontentloaded, networkidle0 and networkidle2 wait for, measured on a test page, and how to wait for the content.
 - [Generating Open Graph images from HTML with a headless browser](https://projects.halit.org/shotsnap/blog/og-image-generator.html): Build your own OG image generator: an HTML template rendered at 1200x630 with Puppeteer, the og:image meta tags to add, and when a URL screenshot is enough.
-- [What size an og:image should be, and why 1200x630](https://projects.halit.org/shotsnap/blog/open-graph-image-size.html): The Open Graph image size to use, from Meta's sharing docs: 1200x630 for sharp previews, 600x315 at minimum, a 1.91:1 ratio, 8 MB at most, and the meta tags.
+- [OG image size: check your file against the platform limits](https://projects.halit.org/shotsnap/blog/open-graph-image-size.html): The right OG image size is 1200x630 pixels. Drop in your image to check it against the Facebook, LinkedIn, WhatsApp and X limits, or resize it.
 
 ## Optional
 

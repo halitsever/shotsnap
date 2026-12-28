@@ -1,6 +1,6 @@
 /* Blog posts: byline and the opening paragraph. */
 .vp-doc .post-meta {
-  margin-top: -8px;
+  margin-top: 8px;
   font-size: 14px;
   color: var(--vp-c-text-2);
 }

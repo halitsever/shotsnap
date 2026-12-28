@@ -142,7 +142,7 @@ export default defineConfig({
           { text: 'WebP vs PNG', link: '/blog/webp-vs-png' },
           { text: 'Puppeteer waitUntil', link: '/blog/puppeteer-waituntil' },
           { text: 'OG image generator', link: '/blog/og-image-generator' },
-          { text: 'Open Graph image size', link: '/blog/open-graph-image-size' },
+          { text: 'OG image size checker', link: '/blog/open-graph-image-size' },
         ]
       }
     ],
