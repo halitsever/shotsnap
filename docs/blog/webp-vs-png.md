@@ -1,20 +1,64 @@
 ---
-title: "WebP vs PNG for Screenshots: Size and Quality Tested"
+title: "WebP vs PNG: Compare and Convert Your Own Image"
 titleTemplate: false
-description: "PNG vs WebP vs JPEG for website screenshots, measured with Puppeteer on three pages: file sizes, transparency, lossless WebP and which format to pick."
-headline: "PNG or WebP for website screenshots? We measured both"
+description: "Drop in an image to see its size as PNG, WebP and JPG, and save the one you want. With measured screenshots, and when PNG is still the better choice."
+headline: "WebP vs PNG: see both sizes for your image and convert it"
 date: "2026-11-28"
+updated: "2026-12-28"
 keyword: "webp vs png"
-faq: [{"q": "Is WebP smaller than PNG?", "a": "For screenshots, usually. In our tests lossy WebP at quality 80 was 54 to 85 percent smaller than PNG, and lossless WebP was 29 to 60 percent smaller than PNG with no quality loss."}, {"q": "Does WebP support transparency?", "a": "Yes. A Puppeteer screenshot with omitBackground: true kept its alpha channel as PNG and as WebP. JPEG has no alpha channel."}, {"q": "Should I use WebP or PNG for screenshots?", "a": "WebP for screenshots shown on the web, PNG when the image must be pixel exact, will be edited, or goes to tools that do not read WebP."}]
+faq: [{"q": "How do I convert WebP to PNG?", "a": "Drop the file into the box on this page and press Save next to PNG. On a Mac, Preview does it too, with File › Export."}, {"q": "Why do my images save as WebP?", "a": "Because the website sends that format. Your browser saves the file as it came. Convert it to PNG afterwards."}, {"q": "Is WebP smaller than PNG?", "a": "For screenshots, usually. In our tests lossy WebP at quality 80 was 54 to 85 percent smaller than PNG, and lossless WebP was 29 to 60 percent smaller than PNG with no quality loss."}, {"q": "Does WebP support transparency?", "a": "Yes. A Puppeteer screenshot with omitBackground: true kept its alpha channel as PNG and as WebP. JPEG has no alpha channel."}, {"q": "Should I use WebP or PNG for screenshots?", "a": "WebP for screenshots shown on the web, PNG when the image must be pixel exact, will be edited, or goes to tools that do not read WebP."}]
 ---
 
-# PNG or WebP for website screenshots? We measured both
+# WebP vs PNG: see both sizes for your image and convert it
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-28">28 December 2026</time></p>
 
-<p class="lead">Screenshots are mostly text, flat colour and sharp edges, with the odd photo. That mix behaves differently from the photos most format comparisons use. So we took the same screenshots in PNG, WebP and JPEG with Puppeteer and compared the files.</p>
+<p class="lead">For a website, WebP is usually the smaller file. Take PNG when you want to edit the image, or when a program doesn't open WebP. How much you save depends on the picture, so try yours:</p>
 
-## The test
+<ImageFormats />
+
+The images stay in your browser. Location data and other hidden details from the camera are not copied.
+
+Your browser writes the files quickly, not as small as possible. The WebP without loss shows it most: one of our screenshots came to 205 KB in Chrome and 36 KB with the Node.js library sharp. For the smallest files, use the commands below.
+
+## Which one to use
+
+| You want to | Take |
+| --- | --- |
+| Show it on a website | WebP |
+| Edit it again later | PNG |
+| Send it by email or upload it to a form | PNG |
+| Keep every pixel of a screenshot | PNG or lossless WebP |
+
+Both can have a transparent background. WebP stops at 16,383 pixels on each side, so a very long screenshot may only fit in a PNG.
+
+## WebP to PNG without a website
+
+On a Mac, open the file in Preview, choose **File › Export** and pick PNG. Or use Terminal, where `sips` is already installed:
+
+```sh
+sips -s format png photo.webp --out photo.png
+```
+
+For a whole folder:
+
+```sh
+for f in *.webp; do sips -s format png "$f" --out "${f%.webp}.png"; done
+```
+
+On Linux and Windows, Google's own tools do both directions:
+
+```sh
+dwebp photo.webp -o photo.png
+cwebp -q 80 photo.png -o photo.webp
+cwebp -lossless photo.png -o photo.webp
+```
+
+A PNG made from a WebP doesn't get sharper. What the WebP lost is gone, and the file gets bigger.
+
+## Our test with screenshots
+
+Screenshots are mostly text, flat colour and sharp edges. So we took the same pages in PNG, WebP and JPEG and compared the files.
 
 puppeteer-core 25.19.0 driving Google Chrome, a 1280x800 viewport, one screenshot of the visible area per format. Three pages: example.com (almost only text), the English Wikipedia article on PNG (text with a few images) and a Wikimedia Commons page dominated by a landscape photo. Lossless WebP was made from the PNG with sharp 0.35, since Puppeteer's WebP output is lossy.
 
@@ -25,7 +69,7 @@ const jpeg = await page.screenshot({ type: 'jpeg', quality: 80 })
 const losslessWebp = await sharp(png).webp({ lossless: true }).toBuffer()
 ```
 
-## Results
+### Results
 
 | Page | PNG | WebP q80 | WebP q100 | JPEG q80 | Lossless WebP |
 | --- | --- | --- | --- | --- | --- |
@@ -79,6 +123,14 @@ The free endpoint allows 7 requests per 10 minutes per IP address and answers 42
 
 ## FAQ
 
+### How do I convert WebP to PNG?
+
+Drop the file into the box on this page and press Save next to PNG. On a Mac, Preview does it too, with File › Export.
+
+### Why do my images save as WebP?
+
+Because the website sends that format. Your browser saves the file as it came. Convert it to PNG afterwards.
+
 ### Is WebP smaller than PNG?
 
 For screenshots, usually. In our tests lossy WebP at quality 80 was 54 to 85 percent smaller than PNG, and lossless WebP was 29 to 60 percent smaller than PNG with no quality loss.
@@ -97,3 +149,7 @@ WebP for screenshots shown on the web, PNG when the image must be pixel exact, w
 - [Generating Open Graph images from HTML](/blog/og-image-generator)
 - [Three ways to convert HTML to an image in Node.js](/blog/html-to-image-nodejs)
 - [All posts](/blog/)
+
+<script setup>
+import ImageFormats from '../.vitepress/theme/ImageFormats.vue'
+</script>

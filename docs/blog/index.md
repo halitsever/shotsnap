@@ -48,9 +48,9 @@ What HTTP 429 Too Many Requests means, why a server sends it, how to retry witho
 
 How the Retry-After header works with 429, 503 and redirects: its two formats, how to parse both in JavaScript, and what to do when a server leaves it out.
 
-## [PNG or WebP for website screenshots? We measured both](/blog/webp-vs-png)
+## [WebP vs PNG: see both sizes for your image and convert it](/blog/webp-vs-png)
 
-PNG vs WebP vs JPEG for website screenshots, measured with Puppeteer on three pages: file sizes, transparency, lossless WebP and which format to pick.
+Drop in an image to see its size as PNG, WebP and JPG, and save the one you want. With measured screenshots, and when PNG is still the better choice.
 
 ## [Choosing a Puppeteer waitUntil value before a screenshot](/blog/puppeteer-waituntil)
 
