@@ -101,6 +101,6 @@ No. PNG and JPEG are the safe choices for link previews across platforms. Keep t
 
 - [Open Graph tags: what they do, and a box that writes them](/blog/open-graph-tags)
 - [Three ways to convert HTML to an image in Node.js](/blog/html-to-image-nodejs)
-- [PNG or WebP for website screenshots?](/blog/webp-vs-png)
+- [WebP vs PNG: see both sizes for your image and convert it](/blog/webp-vs-png)
 - [Website screenshots on AWS Lambda without bundling Chrome](/blog/screenshots-aws-lambda)
 - [All posts](/blog/)
