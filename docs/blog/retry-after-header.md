@@ -105,7 +105,7 @@ No. fetch returns the 429 or 503 response to your code. Reading the header and w
 
 ## Related posts
 
-- [HTTP 429 Too Many Requests, from both sides of the limit](/blog/http-429-too-many-requests)
+- [Error 429: too many requests, and when to try again](/blog/http-429-too-many-requests)
 - [Free website screenshot API: no key, one URL](/free-screenshot-api/)
 - [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
 - [All posts](/blog/)

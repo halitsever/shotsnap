@@ -40,9 +40,9 @@ chrome-headless-shell is Chrome's old headless mode as its own binary: what the 
 
 Why headless Chrome is hard on AWS Lambda: the 250 MB package limit, @sparticuz/chromium, container images, and calling a hosted screenshot URL instead.
 
-## [HTTP 429 Too Many Requests, from both sides of the limit](/blog/http-429-too-many-requests)
+## [Error 429: too many requests, and when to try again](/blog/http-429-too-many-requests)
 
-What HTTP 429 Too Many Requests means, why a server sends it, how to retry without making it worse, and how to handle it when calling a screenshot API.
+Error 429 means you sent too many requests in a short time. Paste the answer of the server to see when you can try again, and fix it as visitor or developer.
 
 ## [Reading and sending the Retry-After HTTP header](/blog/retry-after-header)
 
