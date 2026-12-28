@@ -1,36 +1,43 @@
 ---
-title: "Open Graph Image Size: 1200x630 and the Other Limits"
+title: "OG Image Size: 1200x630, Limits and an Image Checker"
 titleTemplate: false
-description: "The Open Graph image size to use, from Meta's sharing docs: 1200x630 for sharp previews, 600x315 at minimum, a 1.91:1 ratio, 8 MB at most, and the meta tags."
-headline: "What size an og:image should be, and why 1200x630"
+description: "The right OG image size is 1200x630 pixels. Drop in your image to check it against the Facebook, LinkedIn, WhatsApp and X limits, or resize it."
+headline: "OG image size: check your file against the platform limits"
 date: "2026-11-28"
-keyword: "open graph image size"
-faq: [{"q": "What is the best Open Graph image size?", "a": "1200x630 pixels. Meta's sharing documentation asks for at least 1200x630 for the best display on high resolution screens, at a ratio close to 1.91:1."}, {"q": "What is the minimum og:image size?", "a": "Meta accepts images down to 200x200 pixels, but says to use at least 600x315 for link posts with a large image. Smaller images show up much smaller."}, {"q": "How large can an og:image file be?", "a": "Meta's limit is 8 MB. Smaller is better in practice, because every platform that builds a preview downloads the file."}]
+updated: "2026-12-28"
+keyword: "og image size"
+faq: [{"q": "What is the best OG image size?", "a": "1200x630 pixels, saved under 600 KB. That meets the published rules of Facebook, LinkedIn and WhatsApp, and X only trims about 5 percent of the height."}, {"q": "What are the og:image dimensions for a square image?", "a": "No platform here asks for a square one. A 1080x1080 image is narrower than LinkedIn's minimum, and a crop to 1.91:1 takes 48 percent off its height."}, {"q": "What is the minimum og:image size?", "a": "Facebook accepts 200x200 pixels and shows a small preview below 600x315. LinkedIn asks for at least 1200x627, WhatsApp for a width of 300 pixels or more."}, {"q": "How large can an og:image file be?", "a": "Facebook allows 8 MB, LinkedIn 5 MB, and WhatsApp asks for less than 600 KB. Stay under 600 KB and one file works everywhere."}]
 ---
 
-# What size an og:image should be, and why 1200x630
+# OG image size: check your file against the platform limits
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-28">28 December 2026</time></p>
 
-<p class="lead">The Open Graph protocol says what an og:image is, but not how big it should be. The sizes everyone uses come from the platforms that render link previews, and the most detailed public rules are Meta's. Here they are, with the tags that go with them.</p>
+<p class="lead">Make your og:image 1200 x 630 pixels and keep the file under 600 KB. Drop in the image you have to see what each platform's rules say about it:</p>
 
-## The numbers
+<OgImageCheck />
 
-From [Meta's guide to images in link shares](https://developers.facebook.com/docs/sharing/webmasters/images/), read on 28 November 2026:
+## The limits, platform by platform
 
-| Rule | Value |
-| --- | --- |
-| Recommended size | at least **1200 x 630** pixels, for high resolution screens |
-| Smallest size for a large preview | **600 x 315** pixels |
-| Smallest size accepted at all | 200 x 200 pixels |
-| Aspect ratio | as close to **1.91:1** as possible, to avoid cropping |
-| File size | at most **8 MB** |
+| Platform | Size in pixels | File |
+| --- | --- | --- |
+| Facebook | 1200 x 630 or more | 8 MB at most |
+| LinkedIn | 1200 x 627 or more | 5 MB at most |
+| WhatsApp | 300 wide or more | under 600 KB |
+| X, large card | 300 x 157 to 4096 x 4096 | under 5 MB |
 
-Below 600 x 315 the image still appears, but Meta says it is shown much smaller. 1200 x 630 is exactly twice 600 x 315, which is why it became the default for almost every site: one image is sharp on high-density screens and meets the minimum everywhere else.
+The [Open Graph protocol](https://ogp.me/) itself sets no size. These rules come from the platforms, read on 28 December 2026:
 
-Other platforms publish their own limits and change them from time to time. A 1200 x 630 image with the important content away from the edges is the common choice that works across them; check a platform's own documentation when you target one in particular.
+- **[Facebook](https://developers.facebook.com/documentation/sharing/webmasters/images)** accepts images from 200 x 200 pixels. Below 600 x 315 the preview is much smaller. It asks for a ratio close to 1.91:1, which it shows without cropping.
+- **[LinkedIn](https://www.linkedin.com/help/linkedin/answer/a521928)** recommends 1.91:1 too. An image less than 401 pixels wide becomes a thumbnail.
+- **[WhatsApp](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews)** wants a width of no more than four times the height. The page's `<head>` must also sit in the first 300 KB of the HTML.
+- **X** uses 2:1 for its large card, so it trims a 1200 x 630 image by about 5% of the height. It does not support SVG. The page with these rules now redirects to the developer home page, so the numbers here come from a staff member [quoting it in X's forum](https://devcommunity.x.com/t/images-are-cropped-on-twitter-post/98040/2) in 2017.
 
-## The tags
+## Why 1200 x 630
+
+600 x 315 is the smallest size that gets a large preview on Facebook. 1200 x 630 is exactly twice that, so it stays sharp on high resolution screens. It also clears LinkedIn's minimum by three pixels of height.
+
+## The og:image tags
 
 ```html
 <meta property="og:image" content="https://example.com/og/post.png" />
@@ -40,11 +47,11 @@ Other platforms publish their own limits and change them from time to time. A 12
 <meta name="twitter:card" content="summary_large_image" />
 ```
 
-The [Open Graph protocol](https://ogp.me/) defines `og:image:width`, `og:image:height` and `og:image:alt` as structured properties of `og:image`. Meta's guide adds that giving the dimensions lets its crawler render the image right away instead of processing it first. Use an absolute HTTPS URL.
+Use an absolute HTTPS URL. With `og:image:width` and `og:image:height` in place, Facebook can show the image on the first share, without downloading and processing it first.
 
 ## Keep it light
 
-8 MB is the ceiling, not a target. A card made of text and flat colour fits in a few dozen kilobytes: the 1200 x 630 PNG card in [our OG image generator post](/blog/og-image-generator) came to 22 KB. A photo is bigger; in [our PNG and WebP tests](/blog/webp-vs-png), a photo-heavy screenshot was 547 KB as PNG and 120 KB as JPEG at quality 80. For photos, JPEG keeps og:image small and is read everywhere.
+WhatsApp has the strictest limit, 600 KB. A card made of text and flat colour fits in a few dozen kilobytes: the 1200 x 630 PNG card in [our OG image generator post](/blog/og-image-generator) came to 22 KB. A photo is bigger; in [our PNG and WebP tests](/blog/webp-vs-png), a photo-heavy screenshot was 547 KB as PNG and 120 KB as JPEG at quality 80. For photos, JPEG keeps the file well under the limit.
 
 ## Design for the crop
 
@@ -54,7 +61,7 @@ Previews are shown at many sizes, sometimes cropped to a square or shown as a sm
 
 - **From a template:** render HTML at a 1200 x 630 viewport and take a screenshot, as in [generating Open Graph images from HTML](/blog/og-image-generator).
 - **From a screenshot of a page:** Shotsnap's [free screenshot API](/free-screenshot-api/) returns images at twice the requested viewport, so `width=600&height=315` gives a 1200 x 630 PNG. The endpoint allows 7 requests per 10 minutes per IP address, so create the image once and host the file rather than pointing og:image at the endpoint.
-- **From an existing image:** resize and crop to 1200 x 630, for example with sharp: `sharp(input).resize(1200, 630, { fit: 'cover' }).toFile('og.png')`.
+- **From an existing image:** the checker above makes a 1200 x 630 JPEG. In Node.js, resize and crop to 1200 x 630, for example with sharp: `sharp(input).resize(1200, 630, { fit: 'cover' }).toFile('og.png')`.
 
 ## After you publish
 
@@ -62,17 +69,21 @@ Open the image URL by itself and check that it answers 200 with an image content
 
 ## FAQ
 
-### What is the best Open Graph image size?
+### What is the best OG image size?
 
-1200x630 pixels. Meta's sharing documentation asks for at least 1200x630 for the best display on high resolution screens, at a ratio close to 1.91:1.
+1200x630 pixels, saved under 600 KB. That meets the published rules of Facebook, LinkedIn and WhatsApp, and X only trims about 5 percent of the height.
+
+### What are the og:image dimensions for a square image?
+
+No platform here asks for a square one. A 1080x1080 image is narrower than LinkedIn's minimum, and a crop to 1.91:1 takes 48 percent off its height.
 
 ### What is the minimum og:image size?
 
-Meta accepts images down to 200x200 pixels, but says to use at least 600x315 for link posts with a large image. Smaller images show up much smaller.
+Facebook accepts 200x200 pixels and shows a small preview below 600x315. LinkedIn asks for at least 1200x627, WhatsApp for a width of 300 pixels or more.
 
 ### How large can an og:image file be?
 
-Meta's limit is 8 MB. Smaller is better in practice, because every platform that builds a preview downloads the file.
+Facebook allows 8 MB, LinkedIn 5 MB, and WhatsApp asks for less than 600 KB. Stay under 600 KB and one file works everywhere.
 
 ## Related posts
 
@@ -80,3 +91,7 @@ Meta's limit is 8 MB. Smaller is better in practice, because every platform that
 - [PNG or WebP for website screenshots?](/blog/webp-vs-png)
 - [Free website screenshot API: no key, one URL](/free-screenshot-api/)
 - [All posts](/blog/)
+
+<script setup>
+import OgImageCheck from '../.vitepress/theme/OgImageCheck.vue'
+</script>
