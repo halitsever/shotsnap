@@ -48,6 +48,10 @@ Error 429 means you sent too many requests in a short time. Paste the answer of 
 
 How the Retry-After header works with 429, 503 and redirects: its two formats, how to parse both in JavaScript, and what to do when a server leaves it out.
 
+## [Base64 to image: see it, save it, and find out why it is broken](/blog/base64-to-image)
+
+Paste Base64 to see the image or PDF inside and save it. If it looks broken, the page says why: cut off, spaces for plus signs, encoded twice and more.
+
 ## [WebP vs PNG: see both sizes for your image and convert it](/blog/webp-vs-png)
 
 Drop in an image to see its size as PNG, WebP and JPG, and save the one you want. With measured screenshots, and when PNG is still the better choice.
