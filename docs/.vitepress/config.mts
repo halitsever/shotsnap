@@ -129,7 +129,7 @@ export default defineConfig({
         text: 'Blog',
         items: [
           { text: 'All posts', link: '/blog/' },
-          { text: 'thum.io alternative', link: '/blog/thum-io-alternative' },
+          { text: 'thum.io URL builder', link: '/blog/thum-io-alternative' },
           { text: 'WordPress mShots API', link: '/blog/wordpress-mshots-api' },
           { text: 'HTML to image in Node.js', link: '/blog/html-to-image-nodejs' },
           { text: 'Headless Chrome CLI screenshots', link: '/blog/what-is-headless-chrome' },

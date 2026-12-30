@@ -8,9 +8,9 @@ description: "Guides to website screenshots from code: headless Chrome, Puppetee
 
 <p class="lead">Practical notes on turning web pages into images: running a headless browser yourself, the hosted screenshot URLs people use instead, and where Shotsnap fits. The code in these posts was run before it was published, and the numbers come from those runs.</p>
 
-## [thum.io screenshot API: URL format and free alternatives](/blog/thum-io-alternative)
+## [image.thum.io screenshot URLs: a builder and the options, tested](/blog/thum-io-alternative)
 
-How image.thum.io screenshot URLs work, its options, plans and free allowance, and how it compares with Shotsnap's endpoint and running a browser yourself.
+Build an image.thum.io screenshot URL with full page, wait, width or a phone screen. Options tested without a key, plus prices and free alternatives.
 
 ## [WordPress mShots API: free website thumbnails](/blog/wordpress-mshots-api)
 
