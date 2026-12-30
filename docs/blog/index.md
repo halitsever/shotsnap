@@ -20,9 +20,9 @@ How the s.wordpress.com/mshots/v1 screenshot URL works: the w, h, vpw and vph pa
 
 Turn HTML into a PNG: DOM-to-canvas libraries in the browser, headless Chrome with Puppeteer or Playwright in Node.js, or a hosted URL screenshot.
 
-## [What is headless Chrome, and how do you take a screenshot with it?](/blog/what-is-headless-chrome)
+## [Headless Chrome from the command line: screenshots, PDF and HTML](/blog/what-is-headless-chrome)
 
-Take a screenshot with headless Chrome from the command line: --screenshot, --window-size, --virtual-time-budget and --hide-scrollbars, tested on Chrome 157.
+Paste an address and copy the headless Chrome command for a PNG, JPG, WebP, PDF or HTML file. With --window-size and the other flags tested on Chrome 159.
 
 ## [Selenium with headless Chrome: screenshots that work](/blog/selenium-headless-chrome-screenshot)
 

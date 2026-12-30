@@ -1,43 +1,37 @@
 ---
-title: "Headless Chrome Command Line Screenshot: --window-size and Flags"
+title: "Chrome Headless Command Line Screenshot: Command Builder"
 titleTemplate: false
-description: "Take a screenshot with headless Chrome from the command line: --screenshot, --window-size, --virtual-time-budget and --hide-scrollbars, tested on Chrome 157."
-headline: "What is headless Chrome, and how do you take a screenshot with it?"
+description: "Paste an address and copy the headless Chrome command for a PNG, JPG, WebP, PDF or HTML file. With --window-size and the other flags tested on Chrome 159."
+headline: "Headless Chrome from the command line: screenshots, PDF and HTML"
 date: "2026-11-28"
-updated: "2026-12-08"
+updated: "2026-12-30"
 keyword: "headless chrome command line screenshot"
 faq: [{"q": "What is headless Chrome?", "a": "It is Chrome running without a visible window, controlled from the command line or from code. Since Chrome 112 it is the real Chrome browser; the older separate implementation is now chrome-headless-shell."}, {"q": "How do I take a screenshot with headless Chrome from the command line?", "a": "Run google-chrome --headless --screenshot=shot.png --window-size=1280,720 followed by the URL. Without a file name the image is saved as screenshot.png in the current folder."}, {"q": "What size is a headless Chrome screenshot without --window-size?", "a": "780x493 pixels with Chrome 157 in our run, and 800x600 with chrome-headless-shell. Set --window-size to get the size you want."}, {"q": "How do I wait for JavaScript before a headless Chrome screenshot?", "a": "Add --virtual-time-budget with a number of milliseconds. Chrome then lets timers and network work run in virtual time before it captures the page."}]
 ---
 
-# What is headless Chrome, and how do you take a screenshot with it?
+# Headless Chrome from the command line: screenshots, PDF and HTML
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-30">30 December 2026</time></p>
 
-<p class="lead">Headless Chrome is the normal Chrome browser running without a visible window. It loads pages, runs JavaScript and renders exactly as desktop Chrome does, and you control it from the command line or from code. To save a screenshot from the command line, one line is enough:</p>
+<p class="lead">Headless Chrome is the normal Chrome browser without a window. One command saves a page as an image, a PDF or HTML. Enter the address and copy the command for your system:</p>
+
+<ChromeCommand />
+
+The file lands in the folder you are in. A plain example for Linux:
 
 ```bash
 google-chrome --headless --screenshot=shot.png --window-size=1280,720 https://example.com
 ```
 
-That wrote a 1280x720 PNG with Chrome 157 on Linux. Leave out `--window-size` and the image came out 780x493, so always set it. The flags below cover the rest: scale, scrollbars, waiting for JavaScript and transparent backgrounds. Google keeps the full list in the [Chrome Headless command-line reference](https://developer.chrome.com/docs/automation-and-testing/headless-cli).
-
-## Starting it
-
-Pass `--headless` to the Chrome binary. [Chrome's headless docs](https://developer.chrome.com/docs/chromium/headless) give:
-
-```bash
-google-chrome --headless                          # Linux
-open -a "Google Chrome" --args --headless         # macOS
-start chrome --headless                           # Windows
-```
+Always set `--window-size`. Without it we got a 756x469 image from Chrome 159 on a Mac, and 780x493 from Chrome 157 on Linux.
 
 ## Command-line screenshot flags
 
-We ran every flag in this table with Chrome 157 on Linux and checked the output file.
+We ran these flags with Chrome 159 on a Mac and, for the first version of this post, with Chrome 157 on Linux. Google keeps its own list in the [Chrome Headless command-line reference](https://developer.chrome.com/docs/automation-and-testing/headless-cli).
 
 | Flag | What it did in our run |
 | --- | --- |
-| `--screenshot` | Saved `screenshot.png` in the current folder. `--screenshot=shot.png` picks the name, and a `.jpg` name wrote a JPEG. |
+| `--screenshot` | Saved `screenshot.png` in the current folder. `--screenshot=shot.png` picks the name, and the ending picks the format: `.jpg` wrote a JPEG and `.webp` a WebP. |
 | `--window-size=1280,720` | Set the viewport, so the image was exactly 1280x720. Use it for phone sizes too, such as `412,892`. |
 | `--force-device-scale-factor=2` | Rendered at 2x: `--window-size=1280,720` gave a 2560x1440 image, like a Retina screen. |
 | `--hide-scrollbars` | Removed the scrollbar strip on the right edge of a page taller than the window. |
@@ -47,7 +41,21 @@ We ran every flag in this table with Chrome 157 on Linux and checked the output 
 
 Older guides add `--disable-gpu`. None of our runs needed it.
 
-There is no flag for a full-page screenshot. Either set a tall `--window-size`, such as `1280,5000`, or use `fullPage: true` in Puppeteer or Playwright.
+## Full-page screenshots
+
+There is no flag for a full page. If you know the height, put it in the size: `--window-size=1280,3000` gave us the whole of a page 3,000 pixels tall. A number that is too high leaves empty space at the bottom. When you do not know the height, use `fullPage: true` in Puppeteer or Playwright.
+
+## No file, and no error either
+
+If the folder in `--screenshot=folder/shot.png` does not exist, Chrome does not create it. In our run it printed `Failed to write file` among its other messages, but it still ended with exit code 0. A script that only checks the exit code believes that all went well, so check that the file is there:
+
+```bash
+mkdir -p shots
+google-chrome --headless --screenshot=shots/home.png --window-size=1280,720 https://example.com
+test -s shots/home.png || echo "no screenshot"
+```
+
+Put the address in quotes when it contains `&` or `?`. Without quotes, the shell cuts the address at the first `&`. The box above does this for you.
 
 ## PDFs and HTML from the command line
 
@@ -58,7 +66,7 @@ google-chrome --headless --print-to-pdf=page.pdf https://example.com
 google-chrome --headless --dump-dom https://example.com > page.html
 ```
 
-- `--print-to-pdf` wrote a one-page PDF.
+- `--print-to-pdf` without a name writes `output.pdf`. Long pages are split over several PDF pages. Add `--no-pdf-header-footer` to leave out the date and address at the edges.
 - `--dump-dom` printed the HTML after JavaScript ran, which is useful for pages that build their content in the browser. `--virtual-time-budget` works here too.
 
 The flags are fine for a one-off capture. For waiting on a specific element, clicking, or many pages in a row, drive the browser from code with Puppeteer, Playwright or Selenium.
@@ -126,3 +134,7 @@ Add `--virtual-time-budget` with a number of milliseconds. Chrome then lets time
 - [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
 - [chrome-headless-shell: what it is and when to use it](/blog/chrome-headless-shell)
 - [All posts](/blog/)
+
+<script setup>
+import ChromeCommand from '../.vitepress/theme/ChromeCommand.vue'
+</script>
