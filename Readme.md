@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="https://i.ibb.co/3dMGNbQ/9179fcb5-b9e2-4a34-be0a-80c4318ac199.png" alt="Shotsnap logo"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Shotsnap">
+<img src=".github/readme-banner.webp" width="100%" alt="Shotsnap: website screenshot API for Node.js"/>
 
 <p align="center">
 Website screenshot API for Node.js: screenshot a URL through a hosted cloud browser and get the image back as a Buffer<br>
