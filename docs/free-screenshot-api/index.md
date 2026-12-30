@@ -128,7 +128,7 @@ It encodes `pageUrl` for you, so URLs with their own query string work as is. Wh
 - **More than a few hundred captures a day, or anything production depends on:** run a browser yourself with [Playwright or Puppeteer](/blog/playwright-vs-puppeteer-screenshots).
 - **Full pages, single elements, clicks, logins, localhost:** the endpoint cannot do these. A headless browser can; see [what is headless Chrome](/blog/what-is-headless-chrome).
 - **Serverless functions with a browser:** [screenshots on AWS Lambda](/blog/screenshots-aws-lambda) compares the options.
-- **Hosted alternatives with paid plans:** [thum.io](/blog/thum-io-alternative) has a free allowance and options such as full page on its paid plans. [WordPress mShots](/blog/wordpress-mshots-api) is free but asynchronous.
+- **Hosted alternatives with paid plans:** [thum.io](/blog/thum-io-alternative) takes the target URL in the path, has a free allowance, and can wait or capture the full page. [WordPress mShots](/blog/wordpress-mshots-api) is free but asynchronous.
 
 ## FAQ
 

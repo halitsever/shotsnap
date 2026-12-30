@@ -16,7 +16,7 @@ Install with `npm i --save shotsnap`. `takeScreenshot({ pageUrl, saveFile, fileN
 ## Blog
 
 - [All posts](https://projects.halit.org/shotsnap/blog/)
-- [thum.io screenshot API: URL format and free alternatives](https://projects.halit.org/shotsnap/blog/thum-io-alternative.html): How image.thum.io screenshot URLs work, its options, plans and free allowance, and how it compares with Shotsnap's endpoint and running a browser yourself.
+- [image.thum.io screenshot URLs: a builder and the options, tested](https://projects.halit.org/shotsnap/blog/thum-io-alternative.html): Build an image.thum.io screenshot URL with full page, wait, width or a phone screen. Options tested without a key, plus prices and free alternatives.
 - [WordPress mShots API: free website thumbnails](https://projects.halit.org/shotsnap/blog/wordpress-mshots-api.html): How the s.wordpress.com/mshots/v1 screenshot URL works: the w, h, vpw and vph parameters, the placeholder image, the 24-hour refresh and its limits.
 - [HTML to image in Node.js: three approaches](https://projects.halit.org/shotsnap/blog/html-to-image-nodejs.html): Turn HTML into a PNG: DOM-to-canvas libraries in the browser, headless Chrome with Puppeteer or Playwright in Node.js, or a hosted URL screenshot.
 - [Headless Chrome from the command line: screenshots, PDF and HTML](https://projects.halit.org/shotsnap/blog/what-is-headless-chrome.html): Paste an address and copy the headless Chrome command for a PNG, JPG, WebP, PDF or HTML file. With --window-size and the other flags tested on Chrome 159.

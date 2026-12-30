@@ -98,7 +98,7 @@ Yes, with a serverless Chromium build such as @sparticuz/chromium in a .zip pack
 
 ## Related posts
 
-- [thum.io screenshot API: URL format and free alternatives](/blog/thum-io-alternative)
+- [image.thum.io screenshot URLs: a builder and the options, tested](/blog/thum-io-alternative)
 - [HTML to image in Node.js: three approaches](/blog/html-to-image-nodejs)
 - [chrome-headless-shell: what it is and when to use it](/blog/chrome-headless-shell)
 - [Error 429: too many requests, and when to try again](/blog/http-429-too-many-requests)
