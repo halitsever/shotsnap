@@ -1,22 +1,26 @@
 ---
-title: "Puppeteer waitUntil: load, networkidle0 and networkidle2"
+title: "Puppeteer waitUntil: networkidle0, networkidle2 or load?"
 titleTemplate: false
-description: "What Puppeteer's waitUntil values load, domcontentloaded, networkidle0 and networkidle2 wait for, measured on a test page, and how to wait for the content."
-headline: "Choosing a Puppeteer waitUntil value before a screenshot"
+description: "Tick what your page has and see when Puppeteer's waitUntil values load, domcontentloaded, networkidle0 and networkidle2 return, measured in Chrome."
+headline: "Puppeteer waitUntil values, measured on 16 kinds of pages"
 date: "2026-11-28"
 keyword: "puppeteer waituntil"
-faq: [{"q": "What is the default waitUntil in Puppeteer?", "a": "load. page.goto resolves when the load event fires, which means images and stylesheets have loaded but data fetched later by scripts may not have."}, {"q": "What is the difference between networkidle0 and networkidle2?", "a": "networkidle0 waits until there are no network connections for at least 500 ms. networkidle2 allows up to two open connections for 500 ms."}, {"q": "Why does networkidle0 time out?", "a": "The page never goes quiet: polling, analytics beacons, long-lived connections or streaming keep a request open, so the 500 ms without traffic never happens."}]
+faq: [{"q": "What is the default waitUntil in Puppeteer?", "a": "load. page.goto resolves when the load event fires, which means images and stylesheets have loaded but data fetched later by scripts may not have."}, {"q": "What is the difference between networkidle0 and networkidle2?", "a": "networkidle0 waits until there are no network connections for at least 500 ms. networkidle2 allows up to two open connections for 500 ms, so it can return while an image or a data request is still loading."}, {"q": "Why does networkidle0 time out?", "a": "The page never goes quiet: polling, analytics beacons, long-lived connections or streaming keep a request open, so the 500 ms without traffic never happens."}]
 ---
 
-# Choosing a Puppeteer waitUntil value before a screenshot
+# Puppeteer waitUntil values, measured on 16 kinds of pages
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-30">30 December 2026</time></p>
 
-<p class="lead">The most common bad screenshot is one taken too early: a spinner where the prices should be, a grey box where the image should be. In Puppeteer, the first thing that decides when you shoot is the `waitUntil` option of `page.goto`. We measured all four values against one test page with slow content.</p>
+<p class="lead">Use <code>load</code>, which is the default, and then wait for the element you need. <code>networkidle2</code> often returns too early and <code>networkidle0</code> never returns on pages that keep talking to a server. Tick what your page has to see it:</p>
+
+<WaitUntil />
+
+The times come from Chrome 159 on a local test page, so only the differences matter, not the exact numbers.
 
 ## The four values
 
-From the type definitions of puppeteer-core 25.19.0:
+You pass one of these to `page.goto`, `page.waitForNavigation` or `page.reload` (puppeteer-core 26.3.0):
 
 | Value | Resolves when |
 | --- | --- |
@@ -27,26 +31,25 @@ From the type definitions of puppeteer-core 25.19.0:
 
 You can also pass an array, such as `['load', 'networkidle2']`, and Puppeteer waits for all of them. The default timeout is 30 seconds, after which `goto` throws.
 
-## The test page
+## networkidle2 does not wait for your images
 
-A local Express page with three things on it: an image that takes 1.5 seconds to arrive, a price list a script fetches 0.1 seconds after load from an endpoint that takes 2.5 seconds, and a script that polls another endpoint every 300 ms, the way chat widgets and dashboards do. For each value we called `page.goto` and then checked what was on the page:
+This surprised us. On the page with one slow image, `networkidle2` returned after 0.8 seconds and the image arrived at 1.4. The reason is in the rule: up to two open connections count as quiet, and one image is one connection.
 
-| waitUntil | Returned after | Image loaded | Prices shown |
-| --- | --- | --- | --- |
-| `domcontentloaded` | 112 ms | no | no |
-| `load` | 1,573 ms | yes | no |
-| `networkidle2` | 2,106 ms | yes | no |
-| `networkidle0` | timed out after 15 s | | |
+Puppeteer waits only for the events you name. If you want both, name both:
 
-Three lessons:
+```js
+await page.goto(url, { waitUntil: ['load', 'networkidle2'] })
+```
 
-1. `load` waits for the image, but not for data a script fetches after load.
-2. `networkidle2` tolerates two open connections. Here those were the poll and the slow price request, so it went idle while the prices were still loading.
-3. `networkidle0` never resolved, because the polling never stopped. Real sites with analytics, websockets or live chat often behave the same.
+Even then a data request that starts after `load` can be missed, because it too is only one connection.
+
+::: details How we measured
+We built every mix of the four parts in the box, 16 pages, and loaded each one three times. Puppeteer's `networkidle2` and `networkidle0` are Chrome's `networkAlmostIdle` and `networkIdle` events, so we noted when Chrome 159 sent each event and took the middle value. We watched for 7 seconds. An earlier version of this post said that `networkidle2` came after the image. That was one page with other requests running, and it does not hold in general.
+:::
 
 ## Wait for the content, not the network
 
-The fix that worked was to wait for the thing you want in the picture:
+Wait for the thing you want in the picture:
 
 ```js
 await page.goto(url, { waitUntil: 'load' })
@@ -54,25 +57,63 @@ await page.waitForFunction(() => document.querySelector('#prices').textContent !
 await page.screenshot({ path: 'shop.png' })
 ```
 
-On the test page this returned after 2,772 ms with the prices on screen. When the element only appears once its data is ready, `waitForSelector` is the simpler version:
+When the element only appears once its data is ready, `waitForSelector` is the simpler version:
 
 ```js
 await page.waitForSelector('.price-list li', { visible: true })
 ```
 
-Note that `waitForSelector('#prices')` alone was not enough here: the element existed from the start with `loading...` in it, so the wait returned at once. Wait for a selector that only exists in the finished state, or check the text.
+`waitForSelector('#prices')` alone is not enough if the element is there from the start with `loading...` in it. The wait then returns at once. Wait for a selector that only exists in the finished state, or check the text.
 
-## Rules of thumb
+## Other things to wait for
 
-- **Static pages and most screenshots:** `load`, the default.
-- **Pages that load data after the first paint:** `load` plus `waitForSelector` or `waitForFunction` on the real content.
-- **Single-page apps with few background requests:** `networkidle2` is a reasonable catch-all, with a timeout you can live with.
-- **`networkidle0`:** only for pages you control and know go fully quiet.
-- **Fonts:** `await page.evaluate(() => document.fonts.ready)` before the screenshot avoids a fallback font flashing into the image.
+**All images**, also those a script has added since:
+
+```js
+await page.evaluate(() =>
+  Promise.all([...document.images].map(img => img.decode().catch(() => {})))
+)
+```
+
+Images with `loading="lazy"` below the screen do not start until you scroll to them, and this line would wait for them forever. Scroll first, or remove the attribute.
+
+**A spinner that goes away:**
+
+```js
+await page.waitForSelector('.spinner', { hidden: true })
+```
+
+**A new page after a click.** Start waiting before you click, or you can miss it:
+
+```js
+await Promise.all([page.waitForNavigation(), page.click('a.next')])
+```
+
+**A quiet network later on**, for example after a filter was clicked:
+
+```js
+await page.waitForNetworkIdle({ idleTime: 500, concurrency: 0 })
+```
+
+**Web fonts**, so that the picture has no fallback font:
+
+```js
+await page.evaluate(() => document.fonts.ready.then(() => true))
+```
+
+**A fixed time.** `page.waitForTimeout` no longer exists, so use a plain timer. It is the last choice, because it is too long on a fast day and too short on a slow one:
+
+```js
+await new Promise(resolve => setTimeout(resolve, 5000))
+```
+
+## Navigation timeout of 30000 ms exceeded
+
+This is what you see when the event never comes. Check `waitUntil` first: with `networkidle0`, one request that repeats is enough. Change it to `load`. If the page is really that slow, raise the limit with `{ timeout: 60000 }`. A `timeout` of 0 turns the limit off, and then a broken page can hang your script.
 
 ## setContent is different
 
-`page.setContent(html, options)` takes the same option, but in puppeteer-core 25.19.0 its TypeScript type only allows `load` and `domcontentloaded`. Passing `networkidle0` is a type error in TypeScript. In plain JavaScript a fresh page still accepted it in our run and returned after about 1.9 seconds, but you are outside the typed API. For HTML strings, wait for `load` and then for fonts or elements as above.
+`page.setContent(html, options)` takes the same option, but its TypeScript type only allows `load` and `domcontentloaded` (checked in puppeteer-core 26.3.0). Passing `networkidle0` is a type error in TypeScript. In plain JavaScript version 25.19.0 still accepted it when we tried, but nothing promises that this stays. For HTML strings, wait for `load` and then for fonts or elements as above.
 
 ## Or skip the waiting
 
@@ -86,7 +127,7 @@ load. page.goto resolves when the load event fires, which means images and style
 
 ### What is the difference between networkidle0 and networkidle2?
 
-networkidle0 waits until there are no network connections for at least 500 ms. networkidle2 allows up to two open connections for 500 ms.
+networkidle0 waits until there are no network connections for at least 500 ms. networkidle2 allows up to two open connections for 500 ms, so it can return while an image or a data request is still loading.
 
 ### Why does networkidle0 time out?
 
@@ -98,3 +139,7 @@ The page never goes quiet: polling, analytics beacons, long-lived connections or
 - [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
 - [What is headless Chrome?](/blog/what-is-headless-chrome)
 - [All posts](/blog/)
+
+<script setup>
+import WaitUntil from '../.vitepress/theme/WaitUntil.vue'
+</script>

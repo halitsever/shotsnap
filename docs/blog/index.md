@@ -56,9 +56,9 @@ Paste Base64 to see the image or PDF inside and save it. If it looks broken, the
 
 Drop in an image to see its size as PNG, WebP and JPG, and save the one you want. With measured screenshots, and when PNG is still the better choice.
 
-## [Choosing a Puppeteer waitUntil value before a screenshot](/blog/puppeteer-waituntil)
+## [Puppeteer waitUntil values, measured on 16 kinds of pages](/blog/puppeteer-waituntil)
 
-What Puppeteer's waitUntil values load, domcontentloaded, networkidle0 and networkidle2 wait for, measured on a test page, and how to wait for the content.
+Tick what your page has and see when Puppeteer's waitUntil values load, domcontentloaded, networkidle0 and networkidle2 return, measured in Chrome.
 
 ## [Generating Open Graph images from HTML with a headless browser](/blog/og-image-generator)
 
