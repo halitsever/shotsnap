@@ -73,7 +73,7 @@ The source keeps a snapshot for 86,400 seconds (24 hours). After that a request 
 https://shotsnap.vercel.app/api/screenshot?page=https%3A%2F%2Fexample.com&width=800&height=600
 ```
 
-It is free with a limit of 7 requests per 10 minutes per IP address, then HTTP 429, and has no uptime guarantee. For thumbnails at volume, run your own browser; [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots) has the code.
+It is free with a limit of 7 requests per 10 minutes per IP address, then HTTP 429, and has no uptime guarantee. For thumbnails at volume, run your own browser; [Playwright vs Puppeteer, with a code converter](/blog/playwright-vs-puppeteer-screenshots) has the code.
 
 ## FAQ
 

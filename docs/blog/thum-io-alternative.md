@@ -136,7 +136,7 @@ The [free screenshot API](/free-screenshot-api/) page has a live URL builder and
 
 ## Running the browser yourself
 
-If you need full-page captures, waits, logins or more volume than any free tier gives, run headless Chrome yourself. [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots) has tested code for both, and [what is headless Chrome](/blog/what-is-headless-chrome) explains what you are installing. The trade-off is the browser: a few hundred megabytes on disk and its own memory, which matters most on [serverless platforms](/blog/screenshots-aws-lambda).
+If you need full-page captures, waits, logins or more volume than any free tier gives, run headless Chrome yourself. [Playwright vs Puppeteer, with a code converter](/blog/playwright-vs-puppeteer-screenshots) has tested code for both, and [what is headless Chrome](/blog/what-is-headless-chrome) explains what you are installing. The trade-off is the browser: a few hundred megabytes on disk and its own memory, which matters most on [serverless platforms](/blog/screenshots-aws-lambda).
 
 ## FAQ
 
@@ -163,7 +163,7 @@ No option for it is documented, and source/ in the URL is ignored. Fetch the pag
 ## Related posts
 
 - [WordPress mShots API: free website thumbnails](/blog/wordpress-mshots-api)
-- [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
+- [Playwright vs Puppeteer, with a code converter](/blog/playwright-vs-puppeteer-screenshots)
 - [Website screenshots on AWS Lambda without bundling Chrome](/blog/screenshots-aws-lambda)
 - [All posts](/blog/)
 
