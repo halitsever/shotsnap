@@ -1,18 +1,36 @@
 ---
-title: "HTML to Image in Node.js: Three Approaches"
+title: "HTML to PNG: Convert Online, in Chrome or in Node.js"
 titleTemplate: false
-description: "Turn HTML into a PNG: DOM-to-canvas libraries in the browser, headless Chrome with Puppeteer or Playwright in Node.js, or a hosted URL screenshot."
-headline: "Three ways to convert HTML to an image in Node.js"
+description: "Paste HTML and download it as a PNG or JPG, in your browser. Then the same job with Chrome DevTools, html-to-image, Puppeteer, Playwright or node-html-to-image."
+headline: "Convert HTML to a PNG or JPG image, here or with Node.js"
 date: "2026-11-28"
-keyword: "html to image"
-faq: [{"q": "How do I convert HTML to an image in Node.js?", "a": "Load the HTML into headless Chrome with Puppeteer or Playwright using page.setContent, then call page.screenshot. Browser libraries such as html2canvas need a DOM and do not run in Node.js on their own."}, {"q": "Can Shotsnap render an HTML string?", "a": "No. Shotsnap captures public URLs. For HTML strings, use a headless browser with setContent."}]
+updated: "2026-12-31"
+keyword: "html to png"
+faq: [{"q": "How do I convert an HTML file to PNG?", "a": "Open the file in Chrome, open DevTools, press Ctrl+Shift+P (Cmd+Shift+P on a Mac) and run Capture full size screenshot. Chrome saves a PNG."}, {"q": "How do I convert HTML to an image in Node.js?", "a": "Load the HTML into headless Chrome with Puppeteer or Playwright using page.setContent, then call page.screenshot. Browser libraries such as html2canvas need a DOM and do not run in Node.js on their own."}, {"q": "Can Shotsnap render an HTML string?", "a": "No. Shotsnap captures public URLs. For HTML strings, use a headless browser with setContent."}]
 ---
 
-# Three ways to convert HTML to an image in Node.js
+# Convert HTML to a PNG or JPG image, here or with Node.js
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-31">31 December 2026</time></p>
 
-<p class="lead">There are three ways to turn HTML into an image, and they differ in where the rendering happens. A browser library redraws the DOM on a canvas, a headless browser renders the page for real, and a hosted service renders a public URL for you. Which one fits depends on whether you start from an HTML string, a live page or a URL.</p>
+<p class="lead">For a single image, paste your HTML below and download the PNG. For code, there are three ways: a browser library redraws the DOM on a canvas, a headless browser renders the page for real, and a hosted service renders a public URL for you.</p>
+
+## Convert HTML to PNG here
+
+<HtmlToPng />
+
+Images, stylesheets and web fonts are included when their address starts with `https://` and their site allows other pages to read them. Google Fonts does. We tested the converter in Chrome.
+
+## Save HTML as PNG with Chrome alone
+
+Chrome can do this without any tool, and it runs the page's JavaScript:
+
+1. Open the page, or drag your `.html` file into a tab.
+2. Open DevTools with F12, or Cmd+Option+I on a Mac.
+3. Press Ctrl+Shift+P, or Cmd+Shift+P, and type `screenshot`.
+4. Choose **Capture full size screenshot** for the whole page. For one element, select it in the Elements panel first and choose **Capture node screenshot**.
+
+The PNG lands in your downloads folder. To do it from a terminal, see [headless Chrome screenshots](/blog/what-is-headless-chrome).
 
 ## 1. In the browser: html-to-image and html2canvas
 
@@ -65,7 +83,23 @@ await browser.close()
 
 We ran both on 28 November 2026 (puppeteer-core 25.19.0, Playwright 1.65.1, Chrome 157). Without `setViewport`, Puppeteer's page is 800x600. This is the accurate option: the image is what Chrome draws, with real fonts, CSS grid, SVG and web fonts. The cost is a browser on the server, a few hundred megabytes and its memory. [What is headless Chrome](/blog/what-is-headless-chrome) explains what you install.
 
-Use `page.setContent` for HTML strings and `page.goto` for URLs. Remote images and fonts in the HTML still load over the network, so wait for them (`waitUntil: 'networkidle0'` in Puppeteer, `'networkidle'` in Playwright) before the screenshot.
+Use `page.setContent` for HTML strings and `page.goto` for URLs. Remote images and fonts in the HTML still load over the network, so wait before the screenshot. In Playwright, pass `{ waitUntil: 'networkidle' }` to `setContent`. In Puppeteer, pass `{ waitUntil: 'load' }` and then run `await page.evaluate(() => document.fonts.ready)`. Its types [do not allow `networkidle0` for `setContent`](/blog/puppeteer-waituntil).
+
+### node-html-to-image
+
+[node-html-to-image](https://github.com/frinyvonnick/node-html-to-image) wraps Puppeteer, so you pass a string and get a file:
+
+```js
+import nodeHtmlToImage from 'node-html-to-image'
+
+await nodeHtmlToImage({ output: './card.png', html: '<html><body>Hello</body></html>' })
+```
+
+It fills Handlebars templates too, which suits receipts and badges. Version 6.2.0 depends on Puppeteer 25, so it still downloads a browser.
+
+### sharp does not render HTML
+
+sharp turns SVG into PNG without a browser, which is tempting for a receipt. It cannot draw HTML: we put a `<div>` inside an SVG `<foreignObject>`, and sharp 0.33.2 left that area empty without an error. Draw the receipt with SVG `<text>` and `<rect>`, or use a browser.
 
 ## 3. A hosted URL screenshot
 
@@ -92,6 +126,10 @@ For social cards (Open Graph images) generated from templates, the second option
 
 ## FAQ
 
+### How do I convert an HTML file to PNG?
+
+Open the file in Chrome, open DevTools, press Ctrl+Shift+P (Cmd+Shift+P on a Mac) and run Capture full size screenshot. Chrome saves a PNG.
+
 ### How do I convert HTML to an image in Node.js?
 
 Load the HTML into headless Chrome with Puppeteer or Playwright using page.setContent, then call page.screenshot. Browser libraries such as html2canvas need a DOM and do not run in Node.js on their own.
@@ -107,3 +145,7 @@ No. Shotsnap captures public URLs. For HTML strings, use a headless browser with
 - [Website screenshots on AWS Lambda without bundling Chrome](/blog/screenshots-aws-lambda)
 - [Generating Open Graph images from HTML with a headless browser](/blog/og-image-generator)
 - [All posts](/blog/)
+
+<script setup>
+import HtmlToPng from '../.vitepress/theme/HtmlToPng.vue'
+</script>

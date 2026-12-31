@@ -16,9 +16,9 @@ Build an image.thum.io screenshot URL with full page, wait, width or a phone scr
 
 How the s.wordpress.com/mshots/v1 screenshot URL works: the w, h, vpw and vph parameters, the placeholder image, the 24-hour refresh and its limits.
 
-## [HTML to image in Node.js: three approaches](/blog/html-to-image-nodejs)
+## [HTML to PNG: online, in Chrome or in Node.js](/blog/html-to-image-nodejs)
 
-Turn HTML into a PNG: DOM-to-canvas libraries in the browser, headless Chrome with Puppeteer or Playwright in Node.js, or a hosted URL screenshot.
+Paste HTML and download it as a PNG or JPG, in your browser. Then the same job with Chrome DevTools, html-to-image, Puppeteer, Playwright or node-html-to-image.
 
 ## [Headless Chrome from the command line: screenshots, PDF and HTML](/blog/what-is-headless-chrome)
 
