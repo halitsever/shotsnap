@@ -28,9 +28,9 @@ Paste an address and copy the headless Chrome command for a PNG, JPG, WebP, PDF 
 
 Take screenshots with Selenium and headless Chrome in Python and Node.js: the --headless=new flag, why --window-size is not the viewport, and full pages.
 
-## [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
+## [Playwright vs Puppeteer, with a code converter](/blog/playwright-vs-puppeteer-screenshots)
 
-Screenshot code for Playwright and Puppeteer side by side: viewport, full page, elements, JPEG, HTML strings and Playwright's screenshot CLI, all tested.
+Playwright vs Puppeteer, measured on the same page: start time, screenshots, browsers and languages. Paste Puppeteer code to get the Playwright version.
 
 ## [chrome-headless-shell: what it is and when to use it](/blog/chrome-headless-shell)
 

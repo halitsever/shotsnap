@@ -128,7 +128,7 @@ No. Your browser does all of it, and nothing is sent.
 ## Related posts
 
 - [WebP vs PNG: see both sizes and convert](/blog/webp-vs-png)
-- [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
+- [Playwright vs Puppeteer, with a code converter](/blog/playwright-vs-puppeteer-screenshots)
 - [Three ways to convert HTML to an image in Node.js](/blog/html-to-image-nodejs)
 
 <script setup>

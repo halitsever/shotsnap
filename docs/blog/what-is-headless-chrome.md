@@ -131,7 +131,7 @@ Add `--virtual-time-budget` with a number of milliseconds. Chrome then lets time
 ## Related posts
 
 - [Selenium with headless Chrome: screenshots that work](/blog/selenium-headless-chrome-screenshot)
-- [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
+- [Playwright vs Puppeteer, with a code converter](/blog/playwright-vs-puppeteer-screenshots)
 - [chrome-headless-shell: what it is and when to use it](/blog/chrome-headless-shell)
 - [All posts](/blog/)
 

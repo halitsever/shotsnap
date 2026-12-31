@@ -136,7 +136,7 @@ The page never goes quiet: polling, analytics beacons, long-lived connections or
 ## Related posts
 
 - [Should you use Puppeteer or a hosted screenshot API?](/puppeteer-screenshot.html)
-- [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
+- [Playwright vs Puppeteer, with a code converter](/blog/playwright-vs-puppeteer-screenshots)
 - [What is headless Chrome?](/blog/what-is-headless-chrome)
 - [All posts](/blog/)
 

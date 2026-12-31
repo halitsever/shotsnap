@@ -146,7 +146,7 @@ WebP for screenshots shown on the web, PNG when the image must be pixel exact, w
 ## Related posts
 
 - [Base64 to image, and why it is broken](/blog/base64-to-image)
-- [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
+- [Playwright vs Puppeteer, with a code converter](/blog/playwright-vs-puppeteer-screenshots)
 - [Generating Open Graph images from HTML](/blog/og-image-generator)
 - [Three ways to convert HTML to an image in Node.js](/blog/html-to-image-nodejs)
 - [All posts](/blog/)

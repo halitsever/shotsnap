@@ -151,6 +151,6 @@ Recent Ubuntu releases block unprivileged user namespaces through AppArmor unles
 ## Related posts
 
 - [Headless Chrome from the command line: screenshots, PDF and HTML](/blog/what-is-headless-chrome)
-- [Playwright vs Puppeteer for screenshots](/blog/playwright-vs-puppeteer-screenshots)
+- [Playwright vs Puppeteer, with a code converter](/blog/playwright-vs-puppeteer-screenshots)
 - [Website screenshots on AWS Lambda without bundling Chrome](/blog/screenshots-aws-lambda)
 - [All posts](/blog/)
