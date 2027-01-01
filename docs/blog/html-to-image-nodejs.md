@@ -143,7 +143,7 @@ No. Shotsnap captures public URLs. For HTML strings, use a headless browser with
 - [Headless Chrome from the command line: screenshots, PDF and HTML](/blog/what-is-headless-chrome)
 - [Playwright vs Puppeteer, with a code converter](/blog/playwright-vs-puppeteer-screenshots)
 - [Website screenshots on AWS Lambda without bundling Chrome](/blog/screenshots-aws-lambda)
-- [Generating Open Graph images from HTML with a headless browser](/blog/og-image-generator)
+- [Make an OG image from your title, or a whole list at once](/blog/og-image-generator)
 - [All posts](/blog/)
 
 <script setup>

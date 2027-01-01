@@ -1,22 +1,31 @@
 ---
-title: "OG Image Generator: Open Graph Images From HTML"
+title: "OG Image Generator: One Card or 200 at Once, Free"
 titleTemplate: false
-description: "Build your own OG image generator: an HTML template rendered at 1200x630 with Puppeteer, the og:image meta tags to add, and when a URL screenshot is enough."
-headline: "Generating Open Graph images from HTML with a headless browser"
+description: "Free OG image generator: type a title, pick colors and download a 1200x630 PNG or JPEG. Paste a list of titles to get them all in a ZIP. No sign-up or watermark."
+headline: "Make an OG image from your title, or a whole list at once"
 date: "2026-11-28"
+updated: "2027-01-01"
 keyword: "og image generator"
-faq: [{"q": "What size should an Open Graph image be?", "a": "1200x630 pixels is the common choice and keeps a 1.91:1 ratio. The Open Graph protocol itself does not fix a size, so declare the real one with og:image:width and og:image:height."}, {"q": "Can I generate OG images without a design tool?", "a": "Yes. Write the card as HTML and CSS, render it in a headless browser at 1200x630 and save the screenshot. Our test rendered one in about a quarter of a second."}, {"q": "Do OG images have to be PNG?", "a": "No. PNG and JPEG are the safe choices for link previews across platforms. Keep the file small, since crawlers fetch it when a link is shared."}]
+faq: [{"q": "What size should an Open Graph image be?", "a": "1200x630 pixels. That is the common choice for a large link preview and a ratio of 1.91:1. The Open Graph protocol itself does not fix a size."}, {"q": "How do I make OG images for many pages at once?", "a": "Paste one title per line into the generator. It draws a card for each line, up to 200, and puts them all in one ZIP file."}, {"q": "Is there a watermark, and is anything uploaded?", "a": "No to both. Your browser draws the cards on your own device. The titles, logo and pictures are not sent anywhere."}, {"q": "PNG or JPEG for an OG image?", "a": "PNG keeps text sharp and is small when the background is one color. With a gradient or a photo behind the text, JPEG makes a much smaller file."}, {"q": "Why does my old OG image still show?", "a": "Platforms keep a copy of the preview. Give the new image a new file name, or ask the platform's own debugger to fetch the page again."}]
 ---
 
-# Generating Open Graph images from HTML with a headless browser
+# Make an OG image from your title, or a whole list at once
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2027-01-01">1 January 2027</time></p>
 
-<p class="lead">An Open Graph image is the picture that shows up when someone shares your link in a chat app or on social media. Making one per page by hand does not scale, so most sites generate them. The simplest generator is a page template and a headless browser that takes a screenshot of it.</p>
+<p class="lead">The OG image is the picture people see when someone shares your link. Type a title, choose the colors and download the card. Your browser draws it, so nothing is uploaded.</p>
 
-## The tags
+<OgMaker />
 
-The [Open Graph protocol](https://ogp.me/) uses meta tags in the page head. For the image:
+## Images for a whole site
+
+Put one title on each line, for example the list of your blog posts. The buttons under the preview go through the cards, and the download is a ZIP with one image per title. The file names come from the titles: `How to scroll up in tmux` becomes `how-to-scroll-up-in-tmux.png`. Two titles that give the same name get a number.
+
+Long titles get smaller letters until they fit on four lines. Look through the cards before you upload them, and shorten a title that ends in three dots.
+
+## Add the image to your page
+
+Upload the file and put the tags in the `<head>` of the page:
 
 ```html
 <meta property="og:image" content="https://example.com/og/how-to-scroll-up-in-tmux.png" />
@@ -26,11 +35,20 @@ The [Open Graph protocol](https://ogp.me/) uses meta tags in the page head. For 
 <meta name="twitter:card" content="summary_large_image" />
 ```
 
-The protocol lists `og:image:width`, `og:image:height` and `og:image:alt` as optional structured properties. Sending the real size lets a crawler lay out the preview without downloading the image first. The URL must be absolute.
+- The address has to be complete, with `https://`. A path such as `/og/card.png` does not work everywhere.
+- The size tags let a platform lay out the preview before it has the image. The [Open Graph protocol](https://ogp.me/) lists them as optional.
+- The other tags, such as `og:title`, are in [the Open Graph tag maker](/blog/open-graph-tags).
 
-## A generator in 30 lines
+## What makes a card readable
 
-Write the card as HTML at exactly the output size, then screenshot it:
+- **Few words.** In a chat the card is often only as wide as a phone. Six to ten words in large letters work there, a paragraph doesn't.
+- **Strong contrast.** The generator warns you below 4.5 to 1, the value WCAG asks for in normal text.
+- **Space at the edges.** Some apps cut the sides or round the corners. The cards here keep 80 pixels free on the left and the right.
+- **Small file.** The card above is a 50 KB PNG. With a gradient behind the text the same card is 559 KB, so choose JPEG for gradients and photos. [The OG image size checker](/blog/open-graph-image-size) compares your file with each platform's limit.
+
+## Generate them in code with Puppeteer
+
+A site that gets new pages every day needs the images without anyone clicking. Write the card as HTML at exactly the output size, then take a screenshot of it:
 
 ```js
 import puppeteer from 'puppeteer-core'
@@ -51,7 +69,7 @@ await page.screenshot({ path: 'og.png' })
 await browser.close()
 ```
 
-On our machine it rendered in 244 ms and wrote a 1200x630 PNG of 22 KB. In a real generator:
+On our machine it rendered in 244 ms and wrote a 1200x630 PNG of 22 KB. Before you use it on a real site:
 
 - **Escape the title** before putting it into HTML, since titles can contain `<` and `&`.
 - **Wait for web fonts** with `await page.evaluate(() => document.fonts.ready)` if the template loads any, or the first render may use a fallback font.
@@ -87,15 +105,23 @@ After deploying, look at the page source for the tags, open the image URL direct
 
 ### What size should an Open Graph image be?
 
-1200x630 pixels is the common choice and keeps a 1.91:1 ratio. The Open Graph protocol itself does not fix a size, so declare the real one with og:image:width and og:image:height.
+1200x630 pixels. That is the common choice for a large link preview and a ratio of 1.91:1. The Open Graph protocol itself does not fix a size.
 
-### Can I generate OG images without a design tool?
+### How do I make OG images for many pages at once?
 
-Yes. Write the card as HTML and CSS, render it in a headless browser at 1200x630 and save the screenshot. Our test rendered one in about a quarter of a second.
+Paste one title per line into the generator. It draws a card for each line, up to 200, and puts them all in one ZIP file.
 
-### Do OG images have to be PNG?
+### Is there a watermark, and is anything uploaded?
 
-No. PNG and JPEG are the safe choices for link previews across platforms. Keep the file small, since crawlers fetch it when a link is shared.
+No to both. Your browser draws the cards on your own device. The titles, logo and pictures are not sent anywhere.
+
+### PNG or JPEG for an OG image?
+
+PNG keeps text sharp and is small when the background is one color. With a gradient or a photo behind the text, JPEG makes a much smaller file.
+
+### Why does my old OG image still show?
+
+Platforms keep a copy of the preview. Give the new image a new file name, or ask the platform's own debugger to fetch the page again.
 
 ## Related posts
 
@@ -104,3 +130,7 @@ No. PNG and JPEG are the safe choices for link previews across platforms. Keep t
 - [WebP vs PNG: see both sizes for your image and convert it](/blog/webp-vs-png)
 - [Website screenshots on AWS Lambda without bundling Chrome](/blog/screenshots-aws-lambda)
 - [All posts](/blog/)
+
+<script setup>
+import OgMaker from '../.vitepress/theme/OgMaker.vue'
+</script>

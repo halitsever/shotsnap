@@ -60,9 +60,9 @@ Drop in an image to see its size as PNG, WebP and JPG, and save the one you want
 
 Tick what your page has and see when Puppeteer's waitUntil values load, domcontentloaded, networkidle0 and networkidle2 return, measured in Chrome.
 
-## [Generating Open Graph images from HTML with a headless browser](/blog/og-image-generator)
+## [Make an OG image from your title, or a whole list at once](/blog/og-image-generator)
 
-Build your own OG image generator: an HTML template rendered at 1200x630 with Puppeteer, the og:image meta tags to add, and when a URL screenshot is enough.
+Free OG image generator: type a title, pick colors and download a 1200x630 PNG or JPEG. Paste a list of titles to get them all in a ZIP. No sign-up or watermark.
 
 ## [Open Graph tags: what they do, and a box that writes them](/blog/open-graph-tags)
 
