@@ -39,12 +39,12 @@
   },
   "homepage": "https://projects.halit.org/shotsnap/",
   "dependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "node-fetch": "^2.6.9",
-    "prettier": "^3.9.10"
+    "prettier": "^3.10.3"
   },
   "devDependencies": {
-    "@babel/preset-typescript": "^7.21.0",
+    "@babel/preset-typescript": "^7.29.17",
     "@jest/globals": "^30.5.2",
     "@types/node-fetch": "^2.6.2",
     "jest": "^30.5.2",
