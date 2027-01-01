@@ -105,7 +105,7 @@ Yes, repeat the tag. The first one wins when an app can only show one. Put og:im
 ## Related posts
 
 - [Open Graph image size, with a checker for your file](/blog/open-graph-image-size)
-- [Generating Open Graph images from HTML with a headless browser](/blog/og-image-generator)
+- [Make an OG image from your title, or a whole list at once](/blog/og-image-generator)
 - [WebP vs PNG: see both sizes for your image and convert it](/blog/webp-vs-png)
 - [All posts](/blog/)
 
