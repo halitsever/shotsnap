@@ -46,7 +46,7 @@ Error 429 means you sent too many requests in a short time. Paste the answer of 
 
 ## [Reading and sending the Retry-After HTTP header](/blog/retry-after-header)
 
-How the Retry-After header works with 429, 503 and redirects: its two formats, how to parse both in JavaScript, and what to do when a server leaves it out.
+Retry-After says how long to wait after a 429 or 503, in seconds or as a date. Which clients follow it, tested, and why it can be null in the browser.
 
 ## [Base64 to image: see it, save it, and find out why it is broken](/blog/base64-to-image)
 
