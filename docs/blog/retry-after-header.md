@@ -1,18 +1,21 @@
 ---
-title: "Retry-After Header: Seconds, Dates and 429 Responses"
+title: "Retry-After Header: How to Read It, and Who Waits for It"
 titleTemplate: false
-description: "How the Retry-After header works with 429, 503 and redirects: its two formats, how to parse both in JavaScript, and what to do when a server leaves it out."
+description: "Retry-After says how long to wait after a 429 or 503, in seconds or as a date. Which clients follow it, tested, and why it can be null in the browser."
 headline: "Reading and sending the Retry-After HTTP header"
 date: "2026-11-28"
+updated: "2027-01-02"
 keyword: "retry-after header"
-faq: [{"q": "What is the Retry-After header?", "a": "An HTTP response header that tells the client how long to wait before the next request, either as a number of seconds or as an HTTP date. RFC 9110 defines it."}, {"q": "Is Retry-After required on a 429 response?", "a": "No. RFC 6585 says a 429 response may include it. Many servers send it, some do not, and clients need a fallback wait for the second case."}, {"q": "Does fetch wait for Retry-After automatically?", "a": "No. fetch returns the 429 or 503 response to your code. Reading the header and waiting is up to you."}]
+faq: [{"q": "What is the Retry-After header?", "a": "An HTTP response header that tells the client how long to wait before the next request, either as a number of seconds or as an HTTP date. RFC 9110 defines it."}, {"q": "Is Retry-After in seconds or milliseconds?", "a": "In seconds. Retry-After: 120 means two minutes. OpenAI can add a header of its own, retry-after-ms, that counts in milliseconds."}, {"q": "Is Retry-After required on a 429 response?", "a": "No. RFC 6585 says a 429 response may include it. Many servers send it, some do not, and clients need a fallback wait for the second case."}, {"q": "Does fetch wait for Retry-After automatically?", "a": "No. fetch returns the 429 or 503 response to your code. Reading the header and waiting is up to you. In our test axios did not wait either, and curl only with --retry."}]
 ---
 
 # Reading and sending the Retry-After HTTP header
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2027-01-02">2 January 2027</time></p>
 
-<p class="lead">Retry-After is the header a server sends to say: come back later, and here is when. It appears on 429 Too Many Requests, on 503 Service Unavailable and on some redirects. It has two formats, and a client that handles only one of them will sooner or later wait the wrong amount of time.</p>
+<p class="lead">Retry-After says how long to wait before the next request. The value is a number of seconds, or a date. You get it with error 429, with 503 and with some redirects.</p>
+
+Got an answer with this header in front of you? [Paste it here](/blog/http-429-too-many-requests), and see the time of the next try.
 
 ## The definition
 
@@ -28,6 +31,33 @@ Retry-After: Fri, 31 Dec 2027 23:59:59 GMT
 - With a **429**, [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585#section-4) says the response *may* include it to say how long to wait before a new request.
 
 [MDN's Retry-After reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After) describes the same two forms.
+
+The seconds count from the moment of the answer. The date is always in GMT.
+
+## Which clients wait by themselves
+
+We set up a small server that answers the first request with a 429 and `Retry-After: 3`, and watched what came next:
+
+| Client | What it did |
+| --- | --- |
+| `fetch` in Node.js 26 | Returned the 429 |
+| `fetch` in Chrome 159 | Returned the 429 |
+| Page opened in Chrome | Showed it, no second try |
+| axios | Threw an error |
+| `curl` | Showed it, no second try |
+| `curl --retry 2` | Waited 3 seconds, tried again |
+
+`curl --retry` understood the date form too. In Python, the `Retry` class of [urllib3](https://urllib3.readthedocs.io/en/stable/reference/urllib3.util.html) follows the header after a 413, 429 or 503.
+
+## Retry-After is null in the browser
+
+You see the header under Network, but `response.headers.get('retry-after')` gives `null`. The browser hides it when the API is on another address. The API has to allow it:
+
+```txt
+Access-Control-Expose-Headers: Retry-After
+```
+
+With that line, Chrome gave us the value. Without it, we got `null`. If the API isn't yours, call it from your own server.
 
 ## Parsing both forms in JavaScript
 
@@ -65,7 +95,7 @@ async function fetchWithRetry(url, { tries = 4, fallbackMs = 1000, maxWaitMs = 6
 
 `maxWaitMs` protects you from a header that says "come back in a day" while a user is waiting on a page. When the hint is longer than you are willing to wait, it is usually better to give up and show a message than to hang.
 
-Neither `fetch` nor Node's `http` module does any of this for you. Some HTTP clients and SDKs have retry plugins that read the header; check what yours does before adding a second retry layer on top.
+Some SDKs already retry by themselves. Check what yours does before you add a second layer on top. Only repeat requests that may safely arrive twice: a GET is fine, a payment is not.
 
 ## When there is no Retry-After
 
@@ -87,7 +117,7 @@ Prefer seconds over a date: the client does not need a synced clock to use it. S
 
 ## Related headers
 
-`RateLimit` and `RateLimit-Policy` are an IETF HTTPAPI working group draft for describing a quota before you run out. Several APIs already send older `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers. None of them replace `Retry-After` on the response that actually refuses you.
+`RateLimit` and `RateLimit-Policy` are an IETF HTTPAPI working group draft for describing a quota before you run out. Several APIs already send older `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers. None of them replace `Retry-After` on the response that actually refuses you. What they hold differs by API: see [the x-ratelimit headers](https://projects.halit.org/temp-mail-plus-api/blog/x-ratelimit-headers).
 
 ## FAQ
 
@@ -95,13 +125,17 @@ Prefer seconds over a date: the client does not need a synced clock to use it. S
 
 An HTTP response header that tells the client how long to wait before the next request, either as a number of seconds or as an HTTP date. RFC 9110 defines it.
 
+### Is Retry-After in seconds or milliseconds?
+
+In seconds. `Retry-After: 120` means two minutes. OpenAI can add a header of its own, `retry-after-ms`, that counts in milliseconds.
+
 ### Is Retry-After required on a 429 response?
 
 No. RFC 6585 says a 429 response may include it. Many servers send it, some do not, and clients need a fallback wait for the second case.
 
 ### Does fetch wait for Retry-After automatically?
 
-No. fetch returns the 429 or 503 response to your code. Reading the header and waiting is up to you.
+No. fetch returns the 429 or 503 response to your code. Reading the header and waiting is up to you. In our test axios did not wait either, and curl only with `--retry`.
 
 ## Related posts
 
